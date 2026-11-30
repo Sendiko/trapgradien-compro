@@ -1,3 +1,7 @@
+# Usage:
+#   Prod: docker compose --env-file .env.prod up -d --build
+#   Dev:  docker compose --env-file .env.dev --profile dev up --build web-dev
+
 services:
   web:
     build:
@@ -7,6 +11,9 @@ services:
     image: trapgradien-compro:latest
     container_name: trapgradien-compro
     restart: unless-stopped
+    env_file:
+      - path: .env.prod
+        required: false
     ports:
       - "${PORT:-3000}:3000"
     environment:
@@ -34,8 +41,11 @@ services:
       dockerfile: Dockerfile
       target: dev
     container_name: trapgradien-compro-dev
+    env_file:
+      - path: .env.dev
+        required: false
     ports:
-      - "${DEV_PORT:-3000}:3000"
+      - "${PORT:-3000}:3000"
     environment:
       NODE_ENV: development
       PORT: 3000
