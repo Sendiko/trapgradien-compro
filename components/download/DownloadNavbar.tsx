@@ -41,7 +41,9 @@ export function DownloadNavbar() {
 
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#download"
+            href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change"
           >
             Get APK

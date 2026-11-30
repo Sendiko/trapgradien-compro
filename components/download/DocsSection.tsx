@@ -81,7 +81,9 @@ export function DocsSection() {
               Release tag: v1.0.0-stable
             </span>
             <a
-              href="#download"
+              href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline"
             >
               View full changelog

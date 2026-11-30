@@ -35,8 +35,10 @@ export function DownloadHeroSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-6 pt-2">
-              <button
-                type="button"
+              <a
+                href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 rounded bg-primary text-on-primary px-6 py-3 font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change"
               >
                 <svg
@@ -53,7 +55,7 @@ export function DownloadHeroSection() {
                   />
                 </svg>
                 Download APK from GitHub Releases
-              </button>
+              </a>
 
               <a
                 href="#install-steps"
