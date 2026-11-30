@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download TrapGradien — Real-Time Air Quality &amp; IoT Telemetry</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#2F5D2E',
+                        'on-primary': '#FFFFFF',
+                        'accent': '#E3F0DC',
+                        'on-accent': '#141E12',
+                        'surface': '#F7F9F7',
+                        'surface-container-low': '#EFF1EF',
+                        'surface-container': '#FFFFFF',
+                        'surface-container-high': '#E8F5E1',
+                        'on-surface': '#191C1B',
+                        'on-surface-variant': '#444746',
+                        'outline': '#72796E',
+                        'outline-variant': '#DEE5D8',
+                        'success': '#225023',
+                        'on-success': '#FFFFFF',
+                        'warning': '#8A5A00',
+                        'on-warning': '#FFFFFF',
+                        'error': '#BA1A1A',
+                        'on-error': '#FFFFFF',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '80px',
+                        'page-margin': '32px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'mono': ['"Source Code Pro"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+                        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+                        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '250ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+    <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- 1. Navbar -->
+        <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-gutter-xl py-4 flex items-center justify-between gap-6">
+                <a href="../landing-page/TrapGradienLanding.html"
+                    class="inline-flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M4 6L18 31L32 6H4Z" fill="#2F5D2E"></path>
+                        <path d="M12.5 11.5H23.5V14.2H19.4V23.5H16.6V14.2H12.5V11.5Z" fill="#FFFFFF"></path>
+                    </svg>
+                    <span class="font-headline text-headline-md text-on-surface tracking-tight"
+                        data-design-text-token="headline-md">TrapGradien</span>
+                </a>
+
+                <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+                    <a href="../landing-page/TrapGradienLanding.html"
+                        class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change"
+                        data-design-text-token="label-lg">Home</a>
+                    <a href="../landing-page/TrapGradienLanding.html#features"
+                        class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change"
+                        data-design-text-token="label-lg">Features</a>
+                    <a href="#download" class="font-label text-label-lg text-primary"
+                        data-design-text-token="label-lg">Download</a>
+                    <a href="#docs"
+                        class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change"
+                        data-design-text-token="label-lg">Docs</a>
+                </nav>
+
+                <div class="flex items-center gap-3 shrink-0">
+                    <!-- COMPONENT: button-primary -->
+                    <a href="#download" data-component-id="button-primary" data-component-type="button"
+                        data-component-variant="primary"
+                        class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] transition-all duration-state-change ease-state-change">
+                        <span class="font-label text-label-lg" data-design-text-token="label-lg">Download</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1">
+
+            <!-- 2. Hero Section -->
+            <section class="relative overflow-hidden">
+                <div class="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-gradient-to-br from-accent via-surface-container-high to-surface blur-3xl opacity-90"
+                    aria-hidden="true"></div>
+                <div class="pointer-events-none absolute bottom-0 right-1/4 w-[380px] h-[380px] rounded-full bg-gradient-to-tr from-surface-container-high via-accent to-surface blur-3xl opacity-75"
+                    aria-hidden="true"></div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-gutter-xl pt-16 pb-16 lg:pt-24 lg:pb-20">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                        <div class="lg:col-span-6 flex flex-col items-start gap-6">
+                            <!-- COMPONENT: badge-status -->
+                            <span data-component-id="badge-status" data-component-type="badge"
+                                data-component-variant="status" role="status"
+                                class="inline-flex items-center gap-2 rounded-full bg-accent text-on-accent px-4 py-1.5">
+                                <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                                <span class="font-mono text-mono-sm uppercase tracking-wider"
+                                    data-design-text-token="mono-sm">Official Release · v1.0.0</span>
+                            </span>
+
+                            <!-- COMPONENT: typography-display -->
+                            <h1 data-component-id="typography-display" data-component-type="typography"
+                                data-component-variant="display"
+                                class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance"
+                                data-design-text-token="display-lg">Download TrapGradien</h1>
+
+                            <!-- COMPONENT: typography-body -->
+                            <p data-component-id="typography-body" data-component-type="typography"
+                                data-component-variant="body"
+                                class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose"
+                                data-design-text-token="body-lg">Monitor your air quality in real time, anywhere.</p>
+
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <a href="#download" data-component-id="button-primary" data-component-type="button"
+                                    data-component-variant="primary"
+                                    class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] transition-all duration-state-change ease-state-change">
+                                    <span class="material-symbols-outlined text-title-md"
+                                        aria-hidden="true">download</span>
+                                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Latest
+                                        Build</span>
+                                </a>
+
+                                <a href="#install-steps" data-component-id="button-secondary"
+                                    data-component-type="button" data-component-variant="secondary"
+                                    class="inline-flex items-center justify-center gap-2 rounded-full bg-surface-container text-primary border border-outline-variant px-6 py-3 shadow-sm hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                                    <span class="font-label text-label-lg"
+                                        data-design-text-token="label-lg">Installation Guide</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Large Phone Mockup: Air Quality Gauge Screen -->
+                        <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                            <div class="w-full max-w-[360px] bg-on-surface rounded-xl p-3 shadow-xl">
+                                <div
+                                    class="bg-surface rounded-lg overflow-hidden border border-outline-variant flex flex-col">
+                                    <!-- Phone Status Bar -->
+                                    <div class="px-5 pt-3 pb-2 flex items-center justify-between bg-surface-container">
+                                        <span class="font-mono text-mono-sm text-on-surface tabular-nums"
+                                            data-design-text-token="mono-sm">09:41</span>
+                                        <div class="w-16 h-4 rounded-full bg-on-surface" aria-hidden="true"></div>
+                                        <div class="flex items-center gap-1 text-on-surface">
+                                            <span class="material-symbols-outlined text-label-lg"
+                                                aria-hidden="true">signal_cellular_alt</span>
+                                            <span class="material-symbols-outlined text-label-lg"
+                                                aria-hidden="true">battery_full</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- App Header -->
+                                    <div
+                                        class="px-5 py-3 bg-surface-container border-b border-outline-variant flex items-center justify-between">
+                                        <div>
+                                            <p class="font-mono text-mono-sm text-on-surface-variant"
+                                                data-design-text-token="mono-sm">NODE TG-S400-01</p>
+                                            <p class="font-title text-title-md text-on-surface"
+                                                data-design-text-token="title-md">Atrium West</p>
+                                        </div>
+                                        <span
+                                            class="inline-flex items-center gap-1.5 rounded-full bg-accent text-on-accent px-3 py-1">
+                                            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                                            <span class="font-mono text-mono-sm"
+                                                data-design-text-token="mono-sm">ONLINE</span>
+                                        </span>
+                                    </div>
+
+                                    <!-- Air Quality Gauge Screen -->
+                                    <div class="p-5 flex flex-col gap-4">
+                                        <div
+                                            class="bg-surface-container rounded-lg border border-outline-variant p-6 flex flex-col items-center gap-3 shadow-sm">
+                                            <span
+                                                class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider"
+                                                data-design-text-token="mono-sm">Air Quality Index</span>
+                                            <div class="relative w-44 h-44 flex items-center justify-center">
+                                                <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90"
+                                                    aria-hidden="true">
+                                                    <circle cx="80" cy="80" r="64" fill="none" stroke="#E3F0DC"
+                                                        stroke-width="14"></circle>
+                                                    <circle cx="80" cy="80" r="64" fill="none" stroke="#2F5D2E"
+                                                        stroke-width="14" stroke-linecap="round"
+                                                        stroke-dasharray="402.12" stroke-dashoffset="36"></circle>
+                                                </svg>
+                                                <div
+                                                    class="absolute inset-0 flex flex-col items-center justify-center gap-0.5">
+                                                    <span class="font-mono text-mono-lg text-primary tabular-nums"
+                                                        data-design-text-token="mono-lg">1%</span>
+                                                    <span class="font-label text-label-lg text-on-surface"
+                                                        data-design-text-token="label-lg">Maximum</span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="w-full flex items-center justify-between pt-3 border-t border-outline-variant">
+                                                <span class="font-label text-label-sm text-on-surface-variant"
+                                                    data-design-text-token="label-sm">Purification Level</span>
+                                                <span class="font-mono text-mono-md text-primary tabular-nums"
+                                                    data-design-text-token="mono-md">98.4%</span>
+                                            </div>
+                                        </div>
+
+                                        <div
+                                            class="bg-surface-container rounded-lg border border-outline-variant p-4 shadow-sm flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center shrink-0">
+                                                <span class="material-symbols-outlined text-title-md"
+                                                    aria-hidden="true">check_circle</span>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="font-label text-label-lg text-on-surface"
+                                                    data-design-text-token="label-lg">All systems operational</span>
+                                                <span
+                                                    class="font-mono text-mono-sm text-on-surface-variant tabular-nums"
+                                                    data-design-text-token="mono-sm">12/12 sensors active · 0
+                                                    faults</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Primary Download Card + 4. Store Badges Row -->
+            <section id="download" class="max-w-5xl mx-auto px-gutter-xl pb-20">
+                <!-- Primary Download Card -->
+                <!-- COMPONENT: card-elevated -->
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+                    class="bg-surface-container rounded-lg border border-outline-variant p-8 lg:p-10 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="font-mono text-mono-sm text-primary bg-accent px-3 py-1 rounded-full"
+                                data-design-text-token="mono-sm">Latest version: v1.0.0</span>
+                            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums"
+                                data-design-text-token="mono-sm">Released Nov 24, 2026</span>
+                            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums"
+                                data-design-text-token="mono-sm">42.8 MB · APK</span>
+                        </div>
+                        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                            Direct Android Package (Signed Release)</h2>
+                        <p class="font-body text-body-md text-on-surface-variant max-w-xl"
+                            data-design-text-token="body-md">Download the verified production build directly from our
+                            official GitHub repository with automatic over-the-air telemetry updates.</p>
+                    </div>
+
+                    <div class="flex flex-col items-start lg:items-end gap-2 shrink-0">
+                        <!-- COMPONENT: button-with-icon -->
+                        <button data-component-id="button-with-icon" data-component-type="button"
+                            data-component-variant="with-icon" type="button"
+                            class="inline-flex items-center justify-center gap-3 rounded-full bg-primary text-on-primary px-7 py-4 shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] transition-all duration-state-change ease-state-change">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z">
+                                </path>
+                            </svg>
+                            <span class="font-label text-label-lg" data-design-text-token="label-lg">Download from
+                                GitHub Releases</span>
+                        </button>
+                        <span class="font-mono text-mono-sm text-on-surface-variant"
+                            data-design-text-token="mono-sm">SHA-256: 8f9c...3a1b · trapgradien-v1.0.0.apk</span>
+                    </div>
+                </article>
+
+                <!-- 4. Store Badges Row (Greyed out with Coming Soon pill) -->
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-surface-container-low rounded-lg border border-outline-variant p-5 flex items-center justify-between gap-4 cursor-not-allowed"
+                        aria-disabled="true">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-11 h-11 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.334V3.148c0-.517.228-.996.61-1.334zm11.244 11.247l2.58 2.58-9.882 5.654 7.302-8.234zm3.575-2.044l2.748 1.572c.78.446.78 1.576 0 2.022l-2.748 1.572-2.883-2.883 2.883-2.283zM7.552 2.705l9.882 5.654-2.58 2.58-7.302-8.234z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="font-label text-label-sm text-on-surface-variant"
+                                    data-design-text-token="label-sm">Android</span>
+                                <span class="font-title text-title-md text-on-surface-variant"
+                                    data-design-text-token="title-md">Get it on Google Play</span>
+                            </div>
+                        </div>
+                        <span
+                            class="font-mono text-mono-sm bg-surface-container text-on-surface-variant border border-outline-variant px-3 py-1 rounded-full shrink-0"
+                            data-design-text-token="mono-sm">Coming Soon</span>
+                    </div>
+
+                    <div class="bg-surface-container-low rounded-lg border border-outline-variant p-5 flex items-center justify-between gap-4 cursor-not-allowed"
+                        aria-disabled="true">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-11 h-11 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94.99-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.53 2.83-1.34z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="font-label text-label-sm text-on-surface-variant"
+                                    data-design-text-token="label-sm">iOS &amp; iPadOS</span>
+                                <span class="font-title text-title-md text-on-surface-variant"
+                                    data-design-text-token="title-md">Download on the App Store</span>
+                            </div>
+                        </div>
+                        <span
+                            class="font-mono text-mono-sm bg-surface-container text-on-surface-variant border border-outline-variant px-3 py-1 rounded-full shrink-0"
+                            data-design-text-token="mono-sm">Coming Soon</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Installation Steps (3 Numbered Cards) -->
+            <section id="install-steps" class="bg-surface-container-low border-y border-outline-variant">
+                <div class="max-w-7xl mx-auto px-gutter-xl py-20">
+                    <div class="flex flex-col gap-3 max-w-2xl mb-12">
+                        <span
+                            class="font-mono text-mono-sm text-primary bg-accent px-3 py-1 rounded-full self-start uppercase"
+                            data-design-text-token="mono-sm">Quick Setup</span>
+                        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance"
+                            data-design-text-token="headline-lg">Install in three simple steps</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                        <article
+                            class="bg-surface-container rounded-lg border border-outline-variant p-8 shadow-sm flex flex-col gap-4 h-full">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-mono-sm text-primary bg-accent px-3 py-1 rounded-full"
+                                    data-design-text-token="mono-sm">STEP 1</span>
+                                <span class="material-symbols-outlined text-headline-md text-primary"
+                                    aria-hidden="true">download_for_offline</span>
+                            </div>
+                            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                                Download the APK</h3>
+                            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                                Tap &#34;Download from GitHub Releases&#34; above to save the signed v1.0.0 package to
+                                your Android device.</p>
+                        </article>
+
+                        <article
+                            class="bg-surface-container rounded-lg border border-outline-variant p-8 shadow-sm flex flex-col gap-4 h-full">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-mono-sm text-primary bg-accent px-3 py-1 rounded-full"
+                                    data-design-text-token="mono-sm">STEP 2</span>
+                                <span class="material-symbols-outlined text-headline-md text-primary"
+                                    aria-hidden="true">verified_user</span>
+                            </div>
+                            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                                Approve installation</h3>
+                            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                                Open the downloaded file and allow your browser or file manager to install the
+                                TrapGradien package.</p>
+                        </article>
+
+                        <article
+                            class="bg-surface-container rounded-lg border border-outline-variant p-8 shadow-sm flex flex-col gap-4 h-full">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-mono-sm text-primary bg-accent px-3 py-1 rounded-full"
+                                    data-design-text-token="mono-sm">STEP 3</span>
+                                <span class="material-symbols-outlined text-headline-md text-primary"
+                                    aria-hidden="true">qr_code_scanner</span>
+                            </div>
+                            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pair
+                                your IoT unit</h3>
+                            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                                Launch TrapGradien and scan the QR code on your stationary or mobile unit to begin
+                                streaming telemetry.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. System Requirements Card & 7. Release Notes Preview -->
+            <section id="docs" class="max-w-7xl mx-auto px-gutter-xl py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- 6. System Requirements Card -->
+                    <article
+                        class="lg:col-span-5 bg-surface-container rounded-lg border border-outline-variant p-8 shadow-sm flex flex-col gap-6 h-full">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <span
+                                    class="font-mono text-mono-sm text-primary bg-accent px-3 py-1 rounded-full inline-block mb-3"
+                                    data-design-text-token="mono-sm">COMPATIBILITY</span>
+                                <h2 class="font-headline text-headline-md text-on-surface"
+                                    data-design-text-token="headline-md">System Requirements</h2>
+                            </div>
+                            <span class="material-symbols-outlined text-headline-lg text-primary"
+                                aria-hidden="true">smartphone</span>
+                        </div>
+
+                        <div class="flex flex-col divide-y divide-outline-variant">
+                            <div class="py-3 flex items-center justify-between gap-4">
+                                <span class="font-label text-label-lg text-on-surface-variant"
+                                    data-design-text-token="label-lg">Operating System</span>
+                                <span class="font-mono text-mono-md text-on-surface"
+                                    data-design-text-token="mono-md">Android 10.0+</span>
+                            </div>
+                            <div class="py-3 flex items-center justify-between gap-4">
+                                <span class="font-label text-label-lg text-on-surface-variant"
+                                    data-design-text-token="label-lg">Bluetooth</span>
+                                <span class="font-mono text-mono-md text-on-surface"
+                                    data-design-text-token="mono-md">BLE 5.0 or higher</span>
+                            </div>
+                            <div class="py-3 flex items-center justify-between gap-4">
+                                <span class="font-label text-label-lg text-on-surface-variant"
+                                    data-design-text-token="label-lg">Network</span>
+                                <span class="font-mono text-mono-md text-on-surface"
+                                    data-design-text-token="mono-md">Wi-Fi / LTE-M</span>
+                            </div>
+                            <div class="py-3 flex items-center justify-between gap-4">
+                                <span class="font-label text-label-lg text-on-surface-variant"
+                                    data-design-text-token="label-lg">Free Storage</span>
+                                <span class="font-mono text-mono-md text-on-surface tabular-nums"
+                                    data-design-text-token="mono-md">120 MB</span>
+                            </div>
+                            <div class="py-3 flex items-center justify-between gap-4">
+                                <span class="font-label text-label-lg text-on-surface-variant"
+                                    data-design-text-token="label-lg">Supported Units</span>
+                                <span class="font-mono text-mono-md text-on-surface"
+                                    data-design-text-token="mono-md">TG-S400 · AG-M120</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 7. Release Notes Preview -->
+                    <article
+                        class="lg:col-span-7 bg-surface-container rounded-lg border border-outline-variant p-8 shadow-sm flex flex-col justify-between gap-6 h-full">
+                        <div class="flex flex-col gap-5">
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+                                <div>
+                                    <span
+                                        class="font-mono text-mono-sm text-primary bg-accent px-3 py-1 rounded-full inline-block mb-3"
+                                        data-design-text-token="mono-sm">RELEASE NOTES</span>
+                                    <h2 class="font-headline text-headline-md text-on-surface"
+                                        data-design-text-token="headline-md">What’s new in v1.0.0</h2>
+                                </div>
+                                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums"
+                                    data-design-text-token="mono-sm">2026-11-24 · Initial Production</span>
+                            </div>
+
+                            <ul class="flex flex-col gap-3">
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5"
+                                        aria-hidden="true">check_circle</span>
+                                    <span class="font-body text-body-md text-on-surface-variant"
+                                        data-design-text-token="body-md">Live circular air quality gauge with 1-second
+                                        PM2.5, VOC, and purification throughput updates.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5"
+                                        aria-hidden="true">check_circle</span>
+                                    <span class="font-body text-body-md text-on-surface-variant"
+                                        data-design-text-token="body-md">Cluster management and instant node search
+                                        across stationary TrapGradien and mobile AirGradien units.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5"
+                                        aria-hidden="true">check_circle</span>
+                                    <span class="font-body text-body-md text-on-surface-variant"
+                                        data-design-text-token="body-md">Configurable threshold alerts for particulate
+                                        spikes, filter life, and offline sensor diagnostics.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5"
+                                        aria-hidden="true">check_circle</span>
+                                    <span class="font-body text-body-md text-on-surface-variant"
+                                        data-design-text-token="body-md">Dual-band GPS route tracking and battery
+                                        telemetry for mobile field deployments.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+                            <span class="font-mono text-mono-sm text-on-surface-variant"
+                                data-design-text-token="mono-sm">TAG: v1.0.0-stable</span>
+                            <a href="#download"
+                                class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline"
+                                data-design-text-token="label-lg">
+                                View Full Changelog
+                                <span class="material-symbols-outlined text-label-lg"
+                                    aria-hidden="true">arrow_forward</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 8. FAQ Accordion -->
+            <section class="bg-surface-container-low border-t border-outline-variant">
+                <div class="max-w-4xl mx-auto px-gutter-xl py-20">
+                    <div class="flex flex-col gap-3 mb-10">
+                        <span
+                            class="font-mono text-mono-sm text-primary bg-accent px-3 py-1 rounded-full self-start uppercase"
+                            data-design-text-token="mono-sm">Support</span>
+                        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance"
+                            data-design-text-token="headline-lg">Frequently asked questions</h2>
+                    </div>
+
+                    <div class="flex flex-col gap-4" id="faq-accordion">
+                        <!-- FAQ 1 (Open by default) -->
+                        <div
+                            class="bg-surface-container rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+                            <button type="button" aria-expanded="true"
+                                class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-surface transition-colors duration-state-change">
+                                <span class="font-title text-title-md text-on-surface"
+                                    data-design-text-token="title-md">How do I verify the APK downloaded from GitHub
+                                    Releases?</span>
+                                <span class="material-symbols-outlined text-headline-md text-primary shrink-0 faq-icon"
+                                    aria-hidden="true">expand_less</span>
+                            </button>
+                            <div class="faq-panel px-6 pb-5 pt-1">
+                                <p class="font-body text-body-md text-on-surface-variant"
+                                    data-design-text-token="body-md">Every release includes a SHA-256 checksum published
+                                    alongside the APK asset. Compare the checksum of your downloaded file against the
+                                    release manifest before installing.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div
+                            class="bg-surface-container rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+                            <button type="button" aria-expanded="false"
+                                class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-surface transition-colors duration-state-change">
+                                <span class="font-title text-title-md text-on-surface"
+                                    data-design-text-token="title-md">When will Google Play and the App Store be
+                                    available?</span>
+                                <span class="material-symbols-outlined text-headline-md text-primary shrink-0 faq-icon"
+                                    aria-hidden="true">expand_more</span>
+                            </button>
+                            <div class="faq-panel px-6 pb-5 pt-1 hidden">
+                                <p class="font-body text-body-md text-on-surface-variant"
+                                    data-design-text-token="body-md">Both store listings are currently in final review.
+                                    Direct GitHub Releases builds receive the exact same signed features and security
+                                    updates ahead of store rollout.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div
+                            class="bg-surface-container rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+                            <button type="button" aria-expanded="false"
+                                class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-surface transition-colors duration-state-change">
+                                <span class="font-title text-title-md text-on-surface"
+                                    data-design-text-token="title-md">Can I monitor units locally without cloud
+                                    connectivity?</span>
+                                <span class="material-symbols-outlined text-headline-md text-primary shrink-0 faq-icon"
+                                    aria-hidden="true">expand_more</span>
+                            </button>
+                            <div class="faq-panel px-6 pb-5 pt-1 hidden">
+                                <p class="font-body text-body-md text-on-surface-variant"
+                                    data-design-text-token="body-md">Yes. TrapGradien pairs directly over Bluetooth Low
+                                    Energy (BLE 5.0+) for local telemetry inspection even when Wi-Fi or cellular
+                                    connectivity is unavailable.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div
+                            class="bg-surface-container rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+                            <button type="button" aria-expanded="false"
+                                class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-surface transition-colors duration-state-change">
+                                <span class="font-title text-title-md text-on-surface"
+                                    data-design-text-token="title-md">Which hardware units are supported in
+                                    v1.0.0?</span>
+                                <span class="material-symbols-outlined text-headline-md text-primary shrink-0 faq-icon"
+                                    aria-hidden="true">expand_more</span>
+                            </button>
+                            <div class="faq-panel px-6 pb-5 pt-1 hidden">
+                                <p class="font-body text-body-md text-on-surface-variant"
+                                    data-design-text-token="body-md">Version 1.0.0 supports both the TrapGradien Unit
+                                    (Stationary, TG-S400) and the AirGradien Unit (Mobile, AG-M120) with unified cluster
+                                    and alert controls.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 9. Footer -->
+        <footer class="bg-surface-container border-t border-outline-variant">
+            <div
+                class="max-w-7xl mx-auto px-gutter-xl py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div class="inline-flex items-center gap-3">
+                    <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M4 6L18 31L32 6H4Z" fill="#2F5D2E"></path>
+                        <path d="M12.5 11.5H23.5V14.2H19.4V23.5H16.6V14.2H12.5V11.5Z" fill="#FFFFFF"></path>
+                    </svg>
+                    <span class="font-title text-title-md text-on-surface"
+                        data-design-text-token="title-md">TrapGradien</span>
+                </div>
+
+                <a href="mailto:hello@trapgradien.io"
+                    class="inline-flex items-center gap-2 font-mono text-mono-md text-primary hover:underline"
+                    data-design-text-token="mono-md">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                    hello@trapgradien.io
+                </a>
+
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">© 2026
+                    TrapGradien Inc. All rights reserved.</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        (function () {
+            var triggers = Array.prototype.slice.call(document.querySelectorAll('.faq-trigger'));
+            triggers.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                    var panel = btn.nextElementSibling;
+                    var icon = btn.querySelector('.faq-icon');
+                    btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+                    if (panel) {
+                        panel.classList.toggle('hidden', isExpanded);
+                    }
+                    if (icon) {
+                        icon.textContent = isExpanded ? 'expand_more' : 'expand_less';
+                    }
+                });
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>
