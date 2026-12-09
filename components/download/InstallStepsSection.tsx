@@ -1,24 +1,24 @@
 interface InstallStep {
-  number: string;
+  step: string;
   title: string;
   description: string;
 }
 
 const INSTALL_STEPS: InstallStep[] = [
   {
-    number: "01",
+    step: "Step 1",
     title: "Download and verify the APK",
     description:
       "Save trapgradien-v1.0.0.apk from GitHub Releases and optionally compare its SHA-256 hash against the checksum above.",
   },
   {
-    number: "02",
+    step: "Step 2",
     title: "Approve Android package install",
     description:
       "Open the APK from your downloads folder and grant your browser or file manager permission to install the signed package.",
   },
   {
-    number: "03",
+    step: "Step 3",
     title: "Scan your unit's QR code",
     description:
       "Launch TrapGradien and scan the serial label on a TG-S400 or AG-M120 unit to begin receiving live sensor telemetry.",
@@ -29,37 +29,33 @@ export function InstallStepsSection() {
   return (
     <section
       id="install-steps"
-      className="bg-surface-container-low border-y border-outline-variant"
+      className="scroll-mt-16 py-20 lg:py-24 bg-canvas border-y border-border"
     >
-      <div className="max-w-7xl mx-auto px-gutter-xl py-20">
-        <div className="flex flex-col gap-3 max-w-2xl mb-12">
-          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="max-w-2xl mb-14 flex flex-col gap-3">
+          <h2 className="text-section text-ink text-balance">
             Install in three steps
           </h2>
-          <p className="font-body text-body-lg text-on-surface-variant text-pretty">
+          <p className="text-body text-ink-muted text-pretty">
             Direct sideload installation takes under two minutes on Android 10
             or newer.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
           {INSTALL_STEPS.map((item) => (
-            <article
-              key={item.number}
-              className="bg-surface-container rounded-md border border-outline-variant p-8 flex flex-col gap-4 h-full"
+            <li
+              key={item.step}
+              className="border-t border-border-strong pt-6 flex flex-col gap-3"
             >
-              <span className="font-mono text-mono-lg text-primary tabular-nums">
-                {item.number}
+              <span className="text-sm font-semibold text-primary tabular-nums">
+                {item.step}
               </span>
-              <h3 className="font-title text-title-md text-on-surface">
-                {item.title}
-              </h3>
-              <p className="font-body text-body-md text-on-surface-variant">
-                {item.description}
-              </p>
-            </article>
+              <h3 className="text-body font-semibold text-ink">{item.title}</h3>
+              <p className="text-body text-ink-muted">{item.description}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

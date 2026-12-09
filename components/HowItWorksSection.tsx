@@ -1,24 +1,24 @@
 interface WorkflowStep {
-  number: string;
+  step: string;
   title: string;
   description: string;
 }
 
 const STEPS: WorkflowStep[] = [
   {
-    number: "01",
+    step: "Step 1",
     title: "Pair over QR and BLE",
     description:
       "Scan the serial QR code on a TG-S400 or AG-M120 unit to provision Wi-Fi, PoE, or LTE-M credentials over Bluetooth 5.0.",
   },
   {
-    number: "02",
+    step: "Step 2",
     title: "Assign to a zone",
     description:
       "Place each unit into a room or fleet cluster and inspect live PM2.5, CO₂, airflow, and filter status immediately.",
   },
   {
-    number: "03",
+    step: "Step 3",
     title: "Set alert thresholds",
     description:
       "Define particulate limits and quiet-hour schedules so fans step up automatically when air quality drops.",
@@ -29,37 +29,33 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="bg-surface-container-low border-y border-outline-variant"
+      className="scroll-mt-16 py-20 lg:py-28 bg-canvas border-b border-border"
     >
-      <div className="max-w-7xl mx-auto px-gutter-xl py-20">
-        <div className="flex flex-col gap-3 max-w-2xl mb-12">
-          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
-            Hardware setup in three steps
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="max-w-2xl mb-14 lg:mb-16 flex flex-col gap-3">
+          <h2 className="text-section text-ink text-balance">
+            Commission units in three steps
           </h2>
-          <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-            Commission a new purifier or mobile monitor from the Android app
-            without a desktop configurator.
+          <p className="text-body text-ink-muted text-pretty">
+            Bring a new purifier or mobile monitor online directly from the
+            Android app with no desktop configurator required.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
           {STEPS.map((item) => (
-            <div
-              key={item.number}
-              className="bg-surface-container rounded-md border border-outline-variant p-8 flex flex-col gap-4"
+            <li
+              key={item.step}
+              className="border-t border-border-strong pt-6 flex flex-col gap-3"
             >
-              <span className="font-mono text-mono-lg text-primary tabular-nums">
-                {item.number}
+              <span className="text-sm font-semibold text-primary tabular-nums">
+                {item.step}
               </span>
-              <h3 className="font-headline text-headline-md text-on-surface">
-                {item.title}
-              </h3>
-              <p className="font-body text-body-md text-on-surface-variant">
-                {item.description}
-              </p>
-            </div>
+              <h3 className="text-body font-semibold text-ink">{item.title}</h3>
+              <p className="text-body text-ink-muted">{item.description}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

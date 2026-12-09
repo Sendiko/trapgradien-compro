@@ -1,63 +1,136 @@
+import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   return (
-    <footer
-      id="contact"
-      className="bg-surface-container border-t border-outline-variant"
-    >
-      <div className="max-w-7xl mx-auto px-gutter-xl py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        <div className="flex flex-col gap-3">
-          <div className="inline-flex items-center gap-3">
-            <BrandLogo
-              size={28}
-              textClassName="font-title text-title-md text-on-surface"
-              textToken="title-md"
-            />
-          </div>
-          <p className="font-body text-body-md text-on-surface-variant">
-            Air quality monitoring and HEPA purifier control for Android.
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <a
-            href="mailto:hello@trapgradien.io"
-            className="inline-flex items-center gap-2 font-mono text-mono-md text-primary hover:underline"
-          >
-            <span
-              className="material-symbols-outlined text-title-md"
-              aria-hidden="true"
-            >
-              mail
-            </span>
-            hello@trapgradien.io
-          </a>
-
-          <div className="flex items-center gap-3">
+    <footer id="contact" className="bg-canvas border-t border-border">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-border">
+          <div className="md:col-span-5 flex flex-col gap-4">
+            <Link href="/" className="inline-flex items-center self-start">
+              <BrandLogo size={26} compact />
+            </Link>
+            <p className="text-sm text-ink-muted max-w-[38ch]">
+              Air quality monitoring and HEPA purifier control for stationary
+              facilities and portable field deployments.
+            </p>
             <a
-              href="#contact"
-              aria-label="TrapGradien on X"
-              className="w-10 h-10 rounded bg-surface border border-outline-variant flex items-center justify-center text-on-surface hover:bg-accent transition-colors duration-state-change"
+              href="mailto:hello@trapgradien.io"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover transition-colors duration-200 ease-calm self-start pt-1"
             >
               <svg
                 width="16"
                 height="16"
                 viewBox="0 0 24 24"
-                fill="currentColor"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
+              hello@trapgradien.io
             </a>
+          </div>
+
+          <div className="md:col-span-3 flex flex-col gap-3">
+            <h2 className="text-sm font-semibold text-ink">Platform</h2>
+            <ul className="flex flex-col gap-2.5 text-sm text-ink-muted">
+              <li>
+                <Link
+                  href="/#devices"
+                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                >
+                  Supported hardware
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#features"
+                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                >
+                  Capabilities
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#screenshots"
+                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                >
+                  App views
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#how-it-works"
+                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                >
+                  Three-step setup
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-4 flex flex-col gap-3">
+            <h2 className="text-sm font-semibold text-ink">Android release</h2>
+            <ul className="flex flex-col gap-2.5 text-sm text-ink-muted">
+              <li>
+                <Link
+                  href="/download"
+                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                >
+                  Download APK (v1.0.0)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/download#install-steps"
+                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                >
+                  Installation steps
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/download#docs"
+                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                >
+                  System requirements and changelog
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                >
+                  GitHub Releases
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="text-sm text-ink-muted">
+            © 2026 TrapGradien Inc. All rights reserved.
+          </p>
+
+          <div className="flex items-center gap-3">
             <a
-              href="#contact"
+              href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="TrapGradien on GitHub"
-              className="w-10 h-10 rounded bg-surface border border-outline-variant flex items-center justify-center text-on-surface hover:bg-accent transition-colors duration-state-change"
+              className="w-9 h-9 rounded-full bg-surface border border-border flex items-center justify-center text-ink-muted hover:text-ink hover:border-border-strong transition-colors duration-200 ease-calm"
             >
               <svg
-                width="18"
-                height="18"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
@@ -70,31 +143,27 @@ export function Footer() {
               </svg>
             </a>
             <a
-              href="#contact"
-              aria-label="TrapGradien on LinkedIn"
-              className="w-10 h-10 rounded bg-surface border border-outline-variant flex items-center justify-center text-on-surface hover:bg-accent transition-colors duration-state-change"
+              href="mailto:hello@trapgradien.io"
+              aria-label="Email TrapGradien"
+              className="w-9 h-9 rounded-full bg-surface border border-border flex items-center justify-center text-ink-muted hover:text-ink hover:border-border-strong transition-colors duration-200 ease-calm"
             >
               <svg
                 width="16"
                 height="16"
                 viewBox="0 0 24 24"
-                fill="currentColor"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
             </a>
           </div>
         </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-gutter-xl py-4 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
-        <span className="font-label text-label-sm text-on-surface-variant">
-          © 2026 TrapGradien Inc. All rights reserved.
-        </span>
-        <span className="font-mono text-mono-sm text-on-surface-variant">
-          Telemetry network · All nodes nominal
-        </span>
       </div>
     </footer>
   );

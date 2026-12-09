@@ -9,17 +9,14 @@ import { TeamSection } from "@/components/TeamSection";
 
 export default function Home() {
   return (
-    <div
-      className="min-h-[1024px] flex flex-col bg-surface text-on-surface"
-      data-stitch-vh="min-h-[1024px]===min-h-screen"
-    >
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <FeaturesSection />
-        <HowItWorksSection />
         <DevicesSection />
+        <FeaturesSection />
         <ScreenshotsSection />
+        <HowItWorksSection />
         <TeamSection />
       </main>
       <Footer />

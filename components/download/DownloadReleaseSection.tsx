@@ -1,39 +1,38 @@
 const STORE_CHANNELS = [
   {
     platform: "Google Play",
-    target: "Android phones & tablets",
+    target: "Android phones and tablets",
     status: "In store review",
   },
   {
     platform: "Apple App Store",
-    target: "iOS & iPadOS",
+    target: "iOS and iPadOS",
     status: "In store review",
   },
 ] as const;
 
 export function DownloadReleaseSection() {
   return (
-    <section className="max-w-7xl mx-auto px-gutter-xl pb-16">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {STORE_CHANNELS.map((channel) => (
-          <div
-            key={channel.platform}
-            aria-disabled="true"
-            className="bg-surface-container-low rounded-md border border-outline-variant p-5 flex items-center justify-between gap-4"
-          >
-            <div className="flex flex-col gap-1">
-              <span className="font-title text-title-md text-on-surface-variant">
-                {channel.platform}
-              </span>
-              <span className="font-body text-body-md text-on-surface-variant">
-                {channel.target}
+    <section className="py-12 border-t border-border bg-surface">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+          {STORE_CHANNELS.map((channel) => (
+            <div
+              key={channel.platform}
+              className="flex items-baseline justify-between gap-6 border-b border-border pb-5 md:border-b-0 md:pb-0"
+            >
+              <div className="flex flex-col gap-1">
+                <h2 className="text-body font-semibold text-ink">
+                  {channel.platform}
+                </h2>
+                <p className="text-sm text-ink-muted">{channel.target}</p>
+              </div>
+              <span className="text-sm font-medium text-ink-muted shrink-0">
+                {channel.status}
               </span>
             </div>
-            <span className="font-mono text-mono-sm bg-surface-container text-on-surface-variant border border-outline-variant px-3 py-1 rounded-sm shrink-0">
-              {channel.status}
-            </span>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

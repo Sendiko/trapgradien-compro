@@ -1,141 +1,100 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Colors */
-  --color-primary: #2F5D2E;
+  /* Architectural Alabaster & Deep Alpine Emerald Palette */
+  --color-canvas: #F5F7F6;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EDF1EE;
+  --color-surface-deep: #0D2D23;
+  --color-surface-deep-elevated: #143B2F;
+
+  --color-ink: #111917;
+  --color-ink-muted: #4A5753;
+  --color-ink-on-deep: #F3F7F5;
+  --color-ink-on-deep-muted: #B6C9C1;
+
+  --color-primary: #145C46;
+  --color-primary-hover: #0E4736;
   --color-on-primary: #FFFFFF;
-  --color-accent: #E3F0DC;
-  --color-on-accent: #141E12;
-  --color-surface: #F7F9F7;
-  --color-surface-container-low: #EFF1EF;
-  --color-surface-container: #FFFFFF;
-  --color-surface-container-high: #E8F5E1;
-  --color-on-surface: #191C1B;
-  --color-on-surface-variant: #444746;
-  --color-outline: #72796E;
-  --color-outline-variant: #DEE5D8;
-  --color-success: #225023;
-  --color-on-success: #FFFFFF;
-  --color-warning: #8A5A00;
-  --color-on-warning: #FFFFFF;
-  --color-error: #BA1A1A;
-  --color-on-error: #FFFFFF;
+  --color-accent-tint: #E2EFE9;
 
-  /* Border Radius */
-  --radius-sm: 4px;
-  --radius: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-full: 9999px;
+  --color-border: #DCE3DF;
+  --color-border-strong: #C2CEC7;
+  --color-border-deep: #214D3E;
 
-  /* Spacing (strict 4pt grid) */
-  --spacing-gutter-xs: 4px;
-  --spacing-gutter-sm: 8px;
-  --spacing-gutter-md: 16px;
-  --spacing-gutter-lg: 24px;
-  --spacing-gutter-xl: 32px;
-  --spacing-section: 80px;
-  --spacing-page-margin: 32px;
+  /* Typography Families (2 max: primary sans + code mono) */
+  --font-sans: var(--font-sans-app), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-app), ui-monospace, SFMono-Regular, monospace;
 
-  /* Font Families */
-  --font-display: var(--font-sans-app), sans-serif;
-  --font-headline: var(--font-sans-app), sans-serif;
-  --font-title: var(--font-sans-app), sans-serif;
-  --font-body: var(--font-sans-app), sans-serif;
-  --font-label: var(--font-sans-app), sans-serif;
-  --font-mono: var(--font-mono-app), monospace;
+  /* Disciplined Scale: 3 body steps + exempt hero/brand */
+  --text-hero: clamp(2.5rem, 5.5vw, 4.375rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 700;
 
-  /* Font Sizes */
-  --text-display-lg: 48px;
-  --text-display-lg--line-height: 56px;
-  --text-display-lg--letter-spacing: -1px;
-  --text-display-lg--font-weight: 700;
+  --text-brand: 1.1875rem;
+  --text-brand--line-height: 1.2;
+  --text-brand--letter-spacing: -0.025em;
+  --text-brand--font-weight: 700;
 
-  --text-display-lg-mobile: 32px;
-  --text-display-lg-mobile--line-height: 40px;
-  --text-display-lg-mobile--letter-spacing: -0.5px;
-  --text-display-lg-mobile--font-weight: 700;
+  --text-section: clamp(1.75rem, 3vw, 2.25rem);
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.028em;
+  --text-section--font-weight: 700;
 
-  --text-headline-lg: 36px;
-  --text-headline-lg--line-height: 44px;
-  --text-headline-lg--letter-spacing: -0.75px;
-  --text-headline-lg--font-weight: 700;
+  --text-body: 1rem;
+  --text-body--line-height: 1.62;
+  --text-body--letter-spacing: -0.005em;
 
-  --text-headline-lg-mobile: 28px;
-  --text-headline-lg-mobile--line-height: 36px;
-  --text-headline-lg-mobile--letter-spacing: -0.5px;
-  --text-headline-lg-mobile--font-weight: 700;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.48;
+  --text-sm--letter-spacing: 0em;
 
-  --text-headline-md: 24px;
-  --text-headline-md--line-height: 32px;
-  --text-headline-md--letter-spacing: -0.25px;
-  --text-headline-md--font-weight: 600;
-
-  --text-title-md: 18px;
-  --text-title-md--line-height: 24px;
-  --text-title-md--letter-spacing: 0px;
-  --text-title-md--font-weight: 600;
-
-  --text-body-lg: 18px;
-  --text-body-lg--line-height: 28px;
-  --text-body-lg--letter-spacing: 0px;
-  --text-body-lg--font-weight: 400;
-
-  --text-body-md: 16px;
-  --text-body-md--line-height: 24px;
-  --text-body-md--letter-spacing: 0px;
-  --text-body-md--font-weight: 400;
-
-  --text-label-lg: 14px;
-  --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0px;
-  --text-label-lg--font-weight: 600;
-
-  --text-label-sm: 12px;
-  --text-label-sm--line-height: 16px;
-  --text-label-sm--letter-spacing: 0px;
-  --text-label-sm--font-weight: 500;
-
-  --text-mono-lg: 28px;
-  --text-mono-lg--line-height: 36px;
-  --text-mono-lg--letter-spacing: -0.5px;
-  --text-mono-lg--font-weight: 600;
-
-  --text-mono-md: 14px;
-  --text-mono-md--line-height: 20px;
-  --text-mono-md--letter-spacing: 0px;
-  --text-mono-md--font-weight: 500;
-
-  --text-mono-sm: 12px;
-  --text-mono-sm--line-height: 16px;
-  --text-mono-sm--letter-spacing: 0px;
-  --text-mono-sm--font-weight: 500;
-
-  /* Transition Timing Functions */
-  --ease-state-change: ease-out;
-  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  /* Easing */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@utility duration-state-change {
-  transition-duration: 150ms;
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
 
-@utility duration-surface-enter {
-  transition-duration: 250ms;
+.hero-atmosphere {
+  background:
+    radial-gradient(
+      90% 60% at 50% 0%,
+      rgba(20, 92, 70, 0.085) 0%,
+      rgba(226, 239, 233, 0.42) 38%,
+      rgba(245, 247, 246, 0) 76%
+    ),
+    linear-gradient(180deg, #EEF3F0 0%, #F5F7F6 48%, #F5F7F6 100%);
 }
 
-.material-symbols-outlined,
-.material-symbols-rounded,
-.material-symbols-sharp,
-.material-icons {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -26,7 +26,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Which hardware units are supported in v1.0.0?",
     answer:
-      "Version 1.0.0 supports both the TrapGradien TG-S400 (stationary) and the AirGradien AG-M120 (mobile) with unified cluster and alert controls.",
+      "Version 1.0.0 supports both the TrapGradien TG-S400 stationary purifier and the AirGradien AG-M120 portable monitor with unified cluster and alert controls.",
   },
 ];
 
@@ -43,41 +43,48 @@ export function FaqSection() {
   };
 
   return (
-    <section className="bg-surface-container-low border-t border-outline-variant">
-      <div className="max-w-4xl mx-auto px-gutter-xl py-20">
-        <div className="flex flex-col gap-3 mb-10">
-          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+    <section className="py-20 lg:py-24 bg-canvas border-t border-border">
+      <div className="max-w-4xl mx-auto px-6 lg:px-10">
+        <div className="mb-10 flex flex-col gap-3">
+          <h2 className="text-section text-ink text-balance">
             Frequently asked questions
           </h2>
         </div>
 
-        <div className="flex flex-col gap-4" id="faq-accordion">
+        <div className="divide-y divide-border border-y border-border" id="faq-accordion">
           {FAQ_ITEMS.map((item, index) => {
             const isExpanded = Boolean(openIndices[index]);
             return (
-              <div
-                key={item.question}
-                className="bg-surface-container rounded-md border border-outline-variant overflow-hidden"
-              >
+              <div key={item.question}>
                 <button
                   type="button"
                   aria-expanded={isExpanded}
                   onClick={() => toggleItem(index)}
-                  className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-surface transition-colors duration-state-change"
+                  className="w-full py-5 flex items-center justify-between gap-6 text-left text-ink hover:text-primary transition-colors duration-200 ease-calm"
                 >
-                  <span className="font-title text-title-md text-on-surface">
+                  <span className="text-body font-semibold">
                     {item.question}
                   </span>
-                  <span
-                    className="material-symbols-outlined text-headline-md text-primary shrink-0"
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
+                    className={`shrink-0 text-primary transition-transform duration-200 ease-calm ${
+                      isExpanded ? "rotate-180" : "rotate-0"
+                    }`}
                   >
-                    {isExpanded ? "expand_less" : "expand_more"}
-                  </span>
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
                 </button>
                 {isExpanded && (
-                  <div className="px-6 pb-5 pt-1">
-                    <p className="font-body text-body-md text-on-surface-variant">
+                  <div className="pb-6 pr-8">
+                    <p className="text-body text-ink-muted max-w-[62ch]">
                       {item.answer}
                     </p>
                   </div>

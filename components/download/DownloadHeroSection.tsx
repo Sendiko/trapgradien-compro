@@ -5,6 +5,14 @@ import { useState } from "react";
 const SHA256_CHECKSUM =
   "8f9c2e41b07d94a6e31c55f802b4d91a7c13a1b9e4f0c2d8a6b3e1f7c4d29a1b";
 
+const RELEASE_META = [
+  { label: "Version", value: "v1.0.0", tabular: true },
+  { label: "Package size", value: "42.8 MB", tabular: true },
+  { label: "Released", value: "Nov 24, 2026", tabular: true },
+  { label: "Requirements", value: "Android 10.0+, BLE 5.0+", tabular: false },
+  { label: "Supported units", value: "TG-S400 and AG-M120", tabular: false },
+] as const;
+
 export function DownloadHeroSection() {
   const [copied, setCopied] = useState(false);
 
@@ -19,31 +27,34 @@ export function DownloadHeroSection() {
   };
 
   return (
-    <section id="download" className="bg-surface">
-      <div className="max-w-7xl mx-auto px-gutter-xl pt-16 pb-16 lg:pt-24 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left: Direct explanation + Single main button */}
+    <section
+      id="download"
+      className="scroll-mt-16 hero-atmosphere pt-28 pb-16 sm:pt-32 sm:pb-20"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left: Direct Release Overview + Single Primary CTA */}
           <div className="lg:col-span-6 flex flex-col items-start gap-6">
-            <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            <h1 className="text-[clamp(2.25rem,4.2vw,3.5rem)] leading-[1.08] tracking-[-0.032em] font-bold text-ink text-balance">
               Download TrapGradien for Android
             </h1>
 
-            <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            <p className="text-body text-ink-muted text-pretty max-w-[54ch]">
               Signed APK build (v1.0.0) for pairing and managing TG-S400
               stationary HEPA purifiers and AG-M120 portable air monitors over
               BLE, Wi-Fi, or LTE-M.
             </p>
 
-            <div className="flex flex-wrap items-center gap-6 pt-2">
+            <div className="pt-2">
               <a
                 href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 rounded bg-primary text-on-primary px-6 py-3 font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary text-on-primary px-7 py-3.5 text-sm font-semibold hover:bg-primary-hover transition-[background-color,transform] duration-200 ease-calm shadow-[0_8px_24px_-8px_rgba(20,92,70,0.45)]"
               >
                 <svg
-                  width="20"
-                  height="20"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -56,94 +67,88 @@ export function DownloadHeroSection() {
                 </svg>
                 Download APK from GitHub Releases
               </a>
-
-              <a
-                href="#install-steps"
-                className="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline"
-              >
-                Installation steps
-                <span
-                  className="material-symbols-outlined text-label-lg"
-                  aria-hidden="true"
-                >
-                  arrow_downward
-                </span>
-              </a>
             </div>
           </div>
 
-          {/* Right: Verifiable Release Manifest Card (One clear focal point) */}
+          {/* Right: Structured Release Manifest */}
           <div className="lg:col-span-6">
-            <div className="bg-surface-container rounded-md border border-outline-variant overflow-hidden">
-              <div className="px-6 py-4 bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-4">
-                <span className="font-mono text-mono-md text-on-surface">
+            <div className="bg-surface rounded-2xl border border-border shadow-[0_20px_50px_-28px_rgba(17,25,23,0.12)] overflow-hidden">
+              <div className="px-6 py-4 bg-surface-subtle border-b border-border flex flex-wrap items-center justify-between gap-3">
+                <code className="font-mono text-sm font-medium text-ink">
                   trapgradien-v1.0.0.apk
-                </span>
-                <span className="font-mono text-mono-sm text-primary">
+                </code>
+                <span className="text-sm font-semibold text-primary">
                   Signed production build
                 </span>
               </div>
 
-              <div className="p-6 flex flex-col gap-6">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  <div className="bg-surface rounded p-3 border border-outline-variant">
-                    <span className="font-label text-label-sm text-on-surface-variant block">
-                      Version
-                    </span>
-                    <span className="font-mono text-mono-md text-on-surface tabular-nums mt-1 block">
-                      v1.0.0
-                    </span>
-                  </div>
-                  <div className="bg-surface rounded p-3 border border-outline-variant">
-                    <span className="font-label text-label-sm text-on-surface-variant block">
-                      Package size
-                    </span>
-                    <span className="font-mono text-mono-md text-on-surface tabular-nums mt-1 block">
-                      42.8 MB
-                    </span>
-                  </div>
-                  <div className="col-span-2 sm:col-span-1 bg-surface rounded p-3 border border-outline-variant">
-                    <span className="font-label text-label-sm text-on-surface-variant block">
-                      Released
-                    </span>
-                    <span className="font-mono text-mono-md text-on-surface tabular-nums mt-1 block">
-                      Nov 24, 2026
-                    </span>
-                  </div>
-                </div>
+              <div className="p-6 sm:p-8 flex flex-col gap-6">
+                <dl className="divide-y divide-border border-b border-border">
+                  {RELEASE_META.map((item) => (
+                    <div
+                      key={item.label}
+                      className="py-3 first:pt-0 flex items-center justify-between gap-4"
+                    >
+                      <dt className="text-sm text-ink-muted shrink-0">
+                        {item.label}
+                      </dt>
+                      <dd
+                        className={`text-sm font-semibold text-ink text-right ${
+                          item.tabular ? "tabular-nums" : ""
+                        }`}
+                      >
+                        {item.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
 
-                {/* Interactive SHA-256 Verification Block */}
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2.5">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-label text-label-sm text-on-surface-variant">
+                    <span className="text-sm font-medium text-ink-muted">
                       SHA-256 checksum
                     </span>
                     <button
                       type="button"
                       onClick={handleCopyChecksum}
-                      className="inline-flex items-center gap-1 font-mono text-mono-sm text-primary hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors duration-200 ease-calm"
                     >
-                      <span
-                        className="material-symbols-outlined text-label-lg"
-                        aria-hidden="true"
-                      >
-                        {copied ? "check" : "content_copy"}
-                      </span>
+                      {copied ? (
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M20 6L9 17l-5-5" />
+                        </svg>
+                      ) : (
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="9" y="9" width="13" height="13" rx="2" />
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                      )}
                       {copied ? "Copied" : "Copy hash"}
                     </button>
                   </div>
-                  <code className="block bg-surface rounded border border-outline-variant p-3 font-mono text-mono-sm text-on-surface break-all">
+                  <code className="block rounded-xl bg-surface-subtle px-4 py-3 font-mono text-sm text-ink break-all">
                     {SHA256_CHECKSUM}
                   </code>
-                </div>
-
-                <div className="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4 text-on-surface-variant">
-                  <span className="font-mono text-mono-sm">
-                    Requires Android 10.0+ · BLE 5.0+
-                  </span>
-                  <span className="font-mono text-mono-sm">
-                    Supports TG-S400 &amp; AG-M120
-                  </span>
                 </div>
               </div>
             </div>

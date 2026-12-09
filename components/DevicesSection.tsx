@@ -17,127 +17,129 @@ interface DeviceItem {
 
 const DEVICES: DeviceItem[] = [
   {
-    category: "Stationary unit",
+    category: "Stationary indoor unit",
     name: "TrapGradien TG-S400",
     model: "TG-S400",
     description:
       "HEPA H14 room purifier and multi-gas sensor hub built for laboratories, classrooms, and shared offices.",
     imageSrc: "/images/trapgradien-unit.png",
     imageAlt: "TrapGradien TG-S400 stationary IoT air purifier",
-    powerRating: "Indoor · Continuous AC",
+    powerRating: "Continuous AC power",
     specs: [
       { label: "Coverage area", value: "120 m²", tabular: true },
       { label: "Clean air rate", value: "680 m³/h", tabular: true },
-      { label: "Connectivity", value: "Wi-Fi 6 · PoE" },
+      { label: "Connectivity", value: "Wi-Fi 6 and PoE" },
       { label: "Acoustic floor", value: "22 dBA", tabular: true },
+      { label: "Deployment", value: "Indoor continuous AC" },
     ],
   },
   {
-    category: "Mobile unit",
+    category: "Portable field unit",
     name: "AirGradien AG-M120",
     model: "AG-M120",
     description:
       "Weather-sealed portable particulate monitor and personal purifier with dual-band GPS for transit and field crews.",
-    imageSrc:
-      "https://lh3.googleusercontent.com/aida/ALJJyrCNc_Eq955TfhxgCBIflSF04M_4W6uXIcwawES3reNuUsa5wwgfJhMpDNOQHwx0Bzk_I6LZQ7ZN5nsvyMq1uuPJDYCR86XObhB-KaJS6AVeRUKjAoRkDzLNX_dbgpuVg00T5AnjE7nxRc8l2jaj5EeXA1BJi2GFppnSt0OF1UYHbdBYvTBGwH_ZgoDWyKrKHkZZHzSzd-1tJpBiv3z2evOAB8xy1Jmb5f3vqHcS2DxislJ4BOC12ux9-s8LKg",
+    imageSrc: "/images/airgradien-unit.png",
     imageAlt: "AirGradien AG-M120 portable mobile air quality monitor",
-    powerRating: "Portable · IP65 rated",
+    powerRating: "IP65 weather sealed",
     specs: [
       { label: "Battery life", value: "18 hrs", tabular: true },
       { label: "Unit weight", value: "640 g", tabular: true },
-      { label: "Connectivity", value: "LTE-M · BLE 5.3" },
+      { label: "Connectivity", value: "LTE-M and BLE 5.3" },
       { label: "Positioning", value: "Dual-band GPS" },
+      { label: "Enclosure", value: "Portable IP65 rated" },
     ],
   },
 ];
 
 export function DevicesSection() {
   return (
-    <section id="devices" className="max-w-7xl mx-auto px-gutter-xl py-20">
-      <div className="flex flex-col gap-3 max-w-2xl mb-12">
-        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
-          Supported IoT hardware
-        </h2>
-        <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-          Stationary indoor purifiers and portable field monitors managed from
-          the same Android interface.
-        </p>
-      </div>
+    <section
+      id="devices"
+      className="scroll-mt-16 py-20 lg:py-28 border-t border-border bg-surface"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="max-w-2xl mb-14 lg:mb-16 flex flex-col gap-3">
+          <h2 className="text-section text-ink text-balance">
+            Two hardware units, one Android workflow
+          </h2>
+          <p className="text-body text-ink-muted text-pretty">
+            Stationary indoor purifiers and portable field monitors share the
+            same pairing flow, telemetry schema, and alert rules.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-        {DEVICES.map((device) => (
-          <article
-            key={device.model}
-            className="bg-surface-container rounded-md border border-outline-variant p-8 flex flex-col justify-between gap-6 h-full"
-          >
-            <div className="flex flex-col gap-6">
-              <div className="rounded overflow-hidden bg-surface-container-low border border-outline-variant">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-start">
+          {DEVICES.map((device) => (
+            <article key={device.model} className="flex flex-col gap-7">
+              <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-surface-subtle border border-border">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={device.imageSrc}
                   alt={device.imageAlt}
-                  className="w-full h-64 object-cover"
+                  className="w-full h-full object-cover block"
                 />
               </div>
 
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="font-mono text-mono-sm text-primary block mb-1">
-                    {device.category}
-                  </span>
-                  <h3 className="font-headline text-headline-md text-on-surface">
+              <div className="flex flex-col gap-2">
+                <p className="text-sm font-medium text-primary">
+                  {device.category}
+                </p>
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-body font-semibold text-ink">
                     {device.name}
                   </h3>
+                  <span className="text-sm font-medium text-ink-muted tabular-nums">
+                    {device.model}
+                  </span>
                 </div>
-                <span className="font-mono text-mono-md text-on-surface-variant tabular-nums shrink-0 rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1">
-                  {device.model}
-                </span>
+                <p className="text-body text-ink-muted max-w-[56ch] pt-1">
+                  {device.description}
+                </p>
               </div>
 
-              <p className="font-body text-body-md text-on-surface-variant">
-                {device.description}
-              </p>
-
-              <div className="grid grid-cols-2 gap-4 pt-2">
+              <dl className="divide-y divide-border border-y border-border">
                 {device.specs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="bg-surface rounded p-3 border border-outline-variant"
+                    className="py-3 flex items-center justify-between gap-4"
                   >
-                    <span className="font-label text-label-sm text-on-surface-variant block">
-                      {spec.label}
-                    </span>
-                    <span
-                      className={`font-mono text-mono-md text-on-surface mt-1 block${
-                        spec.tabular ? " tabular-nums" : ""
+                    <dt className="text-sm text-ink-muted">{spec.label}</dt>
+                    <dd
+                      className={`text-sm font-semibold text-ink text-right ${
+                        spec.tabular ? "tabular-nums" : ""
                       }`}
                     >
                       {spec.value}
-                    </span>
+                    </dd>
                   </div>
                 ))}
-              </div>
-            </div>
+              </dl>
 
-            <footer className="pt-4 border-t border-outline-variant flex items-center justify-between">
-              <span className="font-mono text-mono-sm text-on-surface-variant">
-                {device.powerRating}
-              </span>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline"
-              >
-                Request datasheet
-                <span
-                  className="material-symbols-outlined text-label-lg"
-                  aria-hidden="true"
+              <div>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover transition-colors duration-200 ease-calm"
                 >
-                  arrow_forward
-                </span>
-              </a>
-            </footer>
-          </article>
-        ))}
+                  Request hardware datasheet
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

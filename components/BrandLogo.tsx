@@ -1,16 +1,16 @@
 interface BrandLogoProps {
   size?: number;
-  textClassName?: string;
-  textToken?: string;
+  inverted?: boolean;
+  compact?: boolean;
 }
 
 export function BrandLogo({
-  size = 36,
-  textClassName = "font-headline text-headline-md text-on-surface tracking-tight",
-  textToken = "headline-md",
+  size = 30,
+  inverted = false,
+  compact = false,
 }: BrandLogoProps) {
   return (
-    <>
+    <span className="inline-flex items-center gap-2.5 select-none">
       <svg
         width={size}
         height={size}
@@ -18,16 +18,24 @@ export function BrandLogo({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
+        className="shrink-0"
       >
-        <path d="M4 6L18 31L32 6H4Z" fill="#2F5D2E" />
         <path
-          d="M12.5 11.5H23.5V14.2H19.4V23.5H16.6V14.2H12.5V11.5Z"
-          fill="#FFFFFF"
+          d="M4.5 6.5L18 30.5L31.5 6.5H4.5Z"
+          fill={inverted ? "#F3F7F5" : "#145C46"}
+        />
+        <path
+          d="M12.6 11.6H23.4V14.2H19.3V23.2H16.7V14.2H12.6V11.6Z"
+          fill={inverted ? "#0D2D23" : "#FFFFFF"}
         />
       </svg>
-      <span className={textClassName} data-design-text-token={textToken}>
+      <span
+        className={`font-sans ${
+          compact ? "text-body font-semibold tracking-[-0.02em]" : "text-brand"
+        } ${inverted ? "text-ink-on-deep" : "text-ink"}`}
+      >
         TrapGradien
       </span>
-    </>
+    </span>
   );
 }

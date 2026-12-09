@@ -1,6 +1,8 @@
+import Link from "next/link";
+
 const ARCHITECTURE_PILLARS = [
   {
-    title: "Firmware & app built together",
+    title: "Firmware and app built together",
     description:
       "The same engineering team maintains the sensor board firmware and the Android client, so protocol changes and calibration updates ship in lockstep.",
   },
@@ -18,36 +20,69 @@ const ARCHITECTURE_PILLARS = [
 
 export function TeamSection() {
   return (
-    <section id="about" className="max-w-7xl mx-auto px-gutter-xl py-20">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-12">
-        <div className="lg:col-span-5 flex flex-col gap-3">
-          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
-            How TrapGradien is built
-          </h2>
-        </div>
-        <div className="lg:col-span-7">
-          <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-            TrapGradien is designed for facilities, labs, and field teams that
-            need reliable particulate filtration and direct access to raw sensor
-            telemetry without locked cloud subscriptions.
-          </p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-        {ARCHITECTURE_PILLARS.map((pillar) => (
-          <article
-            key={pillar.title}
-            className="bg-surface-container rounded-md border border-outline-variant p-6 flex flex-col gap-3"
-          >
-            <h3 className="font-title text-title-md text-on-surface">
-              {pillar.title}
-            </h3>
-            <p className="font-body text-body-md text-on-surface-variant">
-              {pillar.description}
+    <section id="about" className="scroll-mt-16 py-20 lg:py-28 bg-surface">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-16 lg:gap-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-5">
+            <h2 className="text-section text-ink text-balance">
+              Built for facilities without cloud lock-in
+            </h2>
+          </div>
+          <div className="lg:col-span-7">
+            <p className="text-body text-ink-muted text-pretty max-w-[60ch]">
+              TrapGradien is engineered for laboratories, classrooms, and field
+              teams that need reliable particulate filtration and direct access
+              to raw sensor telemetry without recurring cloud subscriptions.
             </p>
-          </article>
-        ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+          {ARCHITECTURE_PILLARS.map((pillar) => (
+            <article
+              key={pillar.title}
+              className="border-t border-border pt-6 flex flex-col gap-3"
+            >
+              <h3 className="text-body font-semibold text-ink">
+                {pillar.title}
+              </h3>
+              <p className="text-body text-ink-muted">{pillar.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="rounded-2xl bg-surface-subtle border border-border px-8 py-10 sm:px-12 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col gap-2 max-w-xl">
+            <h2 className="text-section text-ink text-balance">
+              Deploy TrapGradien on Android
+            </h2>
+            <p className="text-body text-ink-muted text-pretty">
+              Download the signed v1.0.0 APK directly from GitHub Releases with
+              SHA-256 verification and installation documentation.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <Link
+              href="/download"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary text-on-primary px-7 py-3.5 text-sm font-semibold hover:bg-primary-hover transition-[background-color,transform] duration-200 ease-calm"
+            >
+              Go to Android release
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,55 +1,163 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 
+const DOWNLOAD_NAV_LINKS = [
+  { href: "/", label: "Home", external: false },
+  { href: "/#devices", label: "Hardware", external: false },
+  { href: "#download", label: "Release", external: false },
+  { href: "#install-steps", label: "Install", external: false },
+  { href: "#docs", label: "Documentation", external: false },
+] as const;
+
 export function DownloadNavbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 bg-surface border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-gutter-xl py-4 flex items-center justify-between gap-6">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ease-calm ${
+        scrolled || mobileOpen
+          ? "bg-surface/95 backdrop-blur-md border-b border-border shadow-[0_1px_12px_rgba(17,25,23,0.04)]"
+          : "bg-transparent border-b border-transparent"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded"
+          className="inline-flex items-center shrink-0 rounded-sm"
+          onClick={() => setMobileOpen(false)}
         >
           <BrandLogo />
         </Link>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-8"
+          className="hidden lg:flex items-center gap-8"
         >
-          <Link
-            href="/"
-            className="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change"
-          >
-            Home
-          </Link>
-          <Link
-            href="/#features"
-            className="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change"
-          >
-            Capabilities
-          </Link>
-          <a href="#download" className="font-label text-label-lg text-primary">
-            Download
-          </a>
-          <a
-            href="#docs"
-            className="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change"
-          >
-            Docs
-          </a>
+          {DOWNLOAD_NAV_LINKS.map((link) =>
+            link.href.startsWith("#") ? (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`text-sm font-medium transition-colors duration-200 ease-calm whitespace-nowrap ${
+                  link.href === "#download"
+                    ? "text-ink font-semibold"
+                    : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-ink-muted hover:text-ink transition-colors duration-200 ease-calm whitespace-nowrap"
+              >
+                {link.label}
+              </Link>
+            )
+          )}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center shrink-0">
           <a
             href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change"
+            className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2 text-sm font-semibold hover:bg-primary-hover transition-[background-color,transform] duration-200 ease-calm whitespace-nowrap"
           >
             Get APK
           </a>
         </div>
+
+        <button
+          type="button"
+          aria-label={
+            mobileOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink hover:bg-surface-subtle transition-colors duration-200 ease-calm"
+        >
+          {mobileOpen ? (
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          )}
+        </button>
       </div>
+
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="lg:hidden bg-surface border-t border-border px-6 py-5 flex flex-col gap-1"
+        >
+          {DOWNLOAD_NAV_LINKS.map((link) =>
+            link.href.startsWith("#") ? (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 text-body font-medium text-ink-muted hover:text-ink transition-colors duration-200 ease-calm"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 text-body font-medium text-ink-muted hover:text-ink transition-colors duration-200 ease-calm"
+              >
+                {link.label}
+              </Link>
+            )
+          )}
+          <div className="pt-4 mt-2 border-t border-border">
+            <a
+              href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex w-full items-center justify-center rounded-full bg-primary text-on-primary px-5 py-3 text-sm font-semibold hover:bg-primary-hover transition-colors duration-200 ease-calm"
+            >
+              Get APK
+            </a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

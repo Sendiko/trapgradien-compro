@@ -8,17 +8,14 @@ import { FaqSection } from "@/components/download/FaqSection";
 import { InstallStepsSection } from "@/components/download/InstallStepsSection";
 
 export const metadata: Metadata = {
-  title: "Download TrapGradien — Real-Time Air Quality & IoT Telemetry",
+  title: "Download TrapGradien: Android APK and Release Notes",
   description:
     "Download the verified TrapGradien Android APK (v1.0.0) to monitor your air quality in real time, anywhere.",
 };
 
 export default function DownloadPage() {
   return (
-    <div
-      className="min-h-[1024px] flex flex-col bg-surface text-on-surface"
-      data-stitch-vh="min-h-[1024px]===min-h-screen"
-    >
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <DownloadNavbar />
       <main className="flex-1">
         <DownloadHeroSection />
