@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Reveal } from "./Reveal";
 
 interface AppScreenshot {
   title: string;
@@ -80,7 +81,7 @@ export function ScreenshotsSection() {
       className="scroll-mt-16 py-20 lg:py-28 bg-surface-deep text-ink-on-deep"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 lg:mb-16">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 lg:mb-16">
           <div className="flex flex-col gap-3 max-w-2xl">
             <h2 className="text-section text-ink-on-deep text-balance">
               Inside the mobile app
@@ -116,11 +117,16 @@ export function ScreenshotsSection() {
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-start">
-          {currentGroup.items.map((shot) => (
-            <figure key={shot.src} className="flex flex-col gap-5">
+          {currentGroup.items.map((shot, idx) => (
+            <Reveal
+              key={shot.src}
+              as="figure"
+              delay={idx * 140}
+              className="flex flex-col gap-5"
+            >
               <div className="rounded-2xl bg-surface-deep-elevated border border-border-deep p-6 sm:p-7 flex items-center justify-center">
                 <div className="w-full max-w-[240px] rounded-[30px] bg-[#081914] p-2 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.5)]">
                   <div className="rounded-[22px] overflow-hidden bg-surface">
@@ -141,7 +147,7 @@ export function ScreenshotsSection() {
                   {shot.description}
                 </p>
               </figcaption>
-            </figure>
+            </Reveal>
           ))}
         </div>
       </div>

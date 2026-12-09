@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/Reveal";
+
 interface InstallStep {
   step: string;
   title: string;
@@ -32,7 +34,7 @@ export function InstallStepsSection() {
       className="scroll-mt-16 py-20 lg:py-24 bg-canvas border-y border-border"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="max-w-2xl mb-14 flex flex-col gap-3">
+        <Reveal className="max-w-2xl mb-14 flex flex-col gap-3">
           <h2 className="text-section text-ink text-balance">
             Install in three steps
           </h2>
@@ -40,12 +42,14 @@ export function InstallStepsSection() {
             Direct sideload installation takes under two minutes on Android 10
             or newer.
           </p>
-        </div>
+        </Reveal>
 
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-          {INSTALL_STEPS.map((item) => (
-            <li
+          {INSTALL_STEPS.map((item, idx) => (
+            <Reveal
               key={item.step}
+              as="li"
+              delay={idx * 140}
               className="border-t border-border-strong pt-6 flex flex-col gap-3"
             >
               <span className="text-sm font-semibold text-primary tabular-nums">
@@ -53,7 +57,7 @@ export function InstallStepsSection() {
               </span>
               <h3 className="text-body font-semibold text-ink">{item.title}</h3>
               <p className="text-body text-ink-muted">{item.description}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

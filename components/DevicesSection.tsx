@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 interface DeviceSpec {
   label: string;
   value: string;
@@ -59,7 +61,7 @@ export function DevicesSection() {
       className="scroll-mt-16 py-20 lg:py-28 border-t border-border bg-surface"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="max-w-2xl mb-14 lg:mb-16 flex flex-col gap-3">
+        <Reveal className="max-w-2xl mb-14 lg:mb-16 flex flex-col gap-3">
           <h2 className="text-section text-ink text-balance">
             Two hardware units, one Android workflow
           </h2>
@@ -67,11 +69,16 @@ export function DevicesSection() {
             Stationary indoor purifiers and portable field monitors share the
             same pairing flow, telemetry schema, and alert rules.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-start">
-          {DEVICES.map((device) => (
-            <article key={device.model} className="flex flex-col gap-7">
+          {DEVICES.map((device, idx) => (
+            <Reveal
+              key={device.model}
+              as="article"
+              delay={idx * 140}
+              className="flex flex-col gap-7"
+            >
               <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-surface-subtle border border-border">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -137,7 +144,7 @@ export function DevicesSection() {
                   </svg>
                 </a>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

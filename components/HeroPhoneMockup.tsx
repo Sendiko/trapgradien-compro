@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Reveal } from "./Reveal";
 
 interface HeroView {
   id: string;
@@ -76,7 +77,7 @@ export function HeroPhoneMockup() {
   const current = HERO_VIEWS[activeIndex];
 
   return (
-    <div className="w-full max-w-6xl mx-auto">
+    <Reveal delay={120} className="w-full max-w-6xl mx-auto">
       <div className="bg-surface rounded-2xl border border-border shadow-[0_24px_64px_-32px_rgba(17,25,23,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left: Interactive Screen Selector & Structured Readout */}
         <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 text-left">
@@ -153,6 +154,6 @@ export function HeroPhoneMockup() {
           </div>
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }

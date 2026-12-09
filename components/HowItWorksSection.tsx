@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 interface WorkflowStep {
   step: string;
   title: string;
@@ -32,7 +34,7 @@ export function HowItWorksSection() {
       className="scroll-mt-16 py-20 lg:py-28 bg-canvas border-b border-border"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="max-w-2xl mb-14 lg:mb-16 flex flex-col gap-3">
+        <Reveal className="max-w-2xl mb-14 lg:mb-16 flex flex-col gap-3">
           <h2 className="text-section text-ink text-balance">
             Commission units in three steps
           </h2>
@@ -40,12 +42,14 @@ export function HowItWorksSection() {
             Bring a new purifier or mobile monitor online directly from the
             Android app with no desktop configurator required.
           </p>
-        </div>
+        </Reveal>
 
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-          {STEPS.map((item) => (
-            <li
+          {STEPS.map((item, idx) => (
+            <Reveal
               key={item.step}
+              as="li"
+              delay={idx * 140}
               className="border-t border-border-strong pt-6 flex flex-col gap-3"
             >
               <span className="text-sm font-semibold text-primary tabular-nums">
@@ -53,7 +57,7 @@ export function HowItWorksSection() {
               </span>
               <h3 className="text-body font-semibold text-ink">{item.title}</h3>
               <p className="text-body text-ink-muted">{item.description}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

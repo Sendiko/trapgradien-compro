@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/Reveal";
+
 const SYSTEM_REQUIREMENTS = [
   { label: "Operating system", value: "Android 10.0+", tabular: false },
   { label: "Bluetooth", value: "BLE 5.0 or higher", tabular: false },
@@ -18,7 +20,7 @@ export function DocsSection() {
     <section id="docs" className="scroll-mt-16 py-20 lg:py-24 bg-surface">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
         {/* System Requirements */}
-        <div className="lg:col-span-5 flex flex-col gap-6">
+        <Reveal className="lg:col-span-5 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <h2 className="text-section text-ink">System requirements</h2>
             <p className="text-body text-ink-muted">
@@ -43,10 +45,10 @@ export function DocsSection() {
               </div>
             ))}
           </dl>
-        </div>
+        </Reveal>
 
         {/* Release Notes */}
-        <div className="lg:col-span-7 flex flex-col gap-6">
+        <Reveal delay={140} className="lg:col-span-7 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <h2 className="text-section text-ink">Release notes for v1.0.0</h2>
             <p className="text-body text-ink-muted">
@@ -93,7 +95,7 @@ export function DocsSection() {
               </svg>
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

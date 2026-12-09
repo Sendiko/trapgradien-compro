@@ -85,9 +85,30 @@
   font-variant-numeric: tabular-nums;
 }
 
+.reveal-element {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition-property: opacity, transform;
+  transition-duration: 900ms;
+  transition-timing-function: var(--ease-calm);
+  will-change: opacity, transform;
+}
+
+.reveal-element[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal-element {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   *,

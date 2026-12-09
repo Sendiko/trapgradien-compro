@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Reveal } from "@/components/Reveal";
 
 interface FaqItem {
   question: string;
@@ -45,13 +46,17 @@ export function FaqSection() {
   return (
     <section className="py-20 lg:py-24 bg-canvas border-t border-border">
       <div className="max-w-4xl mx-auto px-6 lg:px-10">
-        <div className="mb-10 flex flex-col gap-3">
+        <Reveal className="mb-10 flex flex-col gap-3">
           <h2 className="text-section text-ink text-balance">
             Frequently asked questions
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="divide-y divide-border border-y border-border" id="faq-accordion">
+        <Reveal delay={120}>
+          <div
+            className="divide-y divide-border border-y border-border"
+            id="faq-accordion"
+          >
           {FAQ_ITEMS.map((item, index) => {
             const isExpanded = Boolean(openIndices[index]);
             return (
@@ -92,7 +97,8 @@ export function FaqSection() {
               </div>
             );
           })}
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

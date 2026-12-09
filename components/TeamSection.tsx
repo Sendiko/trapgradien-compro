@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveal } from "./Reveal";
 
 const ARCHITECTURE_PILLARS = [
   {
@@ -22,7 +23,7 @@ export function TeamSection() {
   return (
     <section id="about" className="scroll-mt-16 py-20 lg:py-28 bg-surface">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-16 lg:gap-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5">
             <h2 className="text-section text-ink text-balance">
               Built for facilities without cloud lock-in
@@ -35,23 +36,28 @@ export function TeamSection() {
               to raw sensor telemetry without recurring cloud subscriptions.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-          {ARCHITECTURE_PILLARS.map((pillar) => (
-            <article
+          {ARCHITECTURE_PILLARS.map((pillar, idx) => (
+            <Reveal
               key={pillar.title}
+              as="article"
+              delay={idx * 140}
               className="border-t border-border pt-6 flex flex-col gap-3"
             >
               <h3 className="text-body font-semibold text-ink">
                 {pillar.title}
               </h3>
               <p className="text-body text-ink-muted">{pillar.description}</p>
-            </article>
+            </Reveal>
           ))}
         </div>
 
-        <div className="rounded-2xl bg-surface-subtle border border-border px-8 py-10 sm:px-12 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <Reveal
+          delay={100}
+          className="rounded-2xl bg-surface-subtle border border-border px-8 py-10 sm:px-12 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+        >
           <div className="flex flex-col gap-2 max-w-xl">
             <h2 className="text-section text-ink text-balance">
               Deploy TrapGradien on Android
@@ -82,7 +88,7 @@ export function TeamSection() {
               </svg>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "./Reveal";
 
 interface FeatureItem {
   title: string;
@@ -149,7 +150,7 @@ export function FeaturesSection() {
       className="scroll-mt-16 py-20 lg:py-28 border-t border-border bg-canvas"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <div className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-4">
+        <Reveal className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-4">
           <h2 className="text-section text-ink text-balance">
             What the app monitors and controls
           </h2>
@@ -157,12 +158,14 @@ export function FeaturesSection() {
             Direct sensor readouts, threshold rules, and hardware overrides for
             indoor purification units and portable field monitors.
           </p>
-        </div>
+        </Reveal>
 
         <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10">
-          {FEATURES.map((feature) => (
-            <article
+          {FEATURES.map((feature, idx) => (
+            <Reveal
               key={feature.title}
+              as="article"
+              delay={(idx % 2) * 140}
               className="border-t border-border pt-6 flex flex-col justify-between gap-5"
             >
               <div className="flex flex-col gap-3">
@@ -177,7 +180,7 @@ export function FeaturesSection() {
               <p className="text-sm font-medium text-ink-muted tabular-nums">
                 {feature.spec}
               </p>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
+import { Reveal } from "./Reveal";
 
 export function Footer() {
   return (
     <footer id="contact" className="bg-canvas border-t border-border">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-16">
+      <Reveal className="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-border">
           <div className="md:col-span-5 flex flex-col gap-4">
             <Link href="/" className="inline-flex items-center self-start">
@@ -164,7 +165,7 @@ export function Footer() {
             </a>
           </div>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 }
