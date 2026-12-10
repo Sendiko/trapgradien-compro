@@ -16,12 +16,12 @@ const FEATURES: FeatureItem[] = [
     spec: "1-second polling over BLE or Wi-Fi",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -37,12 +37,12 @@ const FEATURES: FeatureItem[] = [
     spec: "Per-zone rules and filter life tracking",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -59,12 +59,12 @@ const FEATURES: FeatureItem[] = [
     spec: "Batch schedules and shared fan profiles",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -83,12 +83,12 @@ const FEATURES: FeatureItem[] = [
     spec: "Serial, firmware, battery, and AQI filters",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -105,12 +105,12 @@ const FEATURES: FeatureItem[] = [
     spec: "RPM, wattage, HEPA hours, and RSSI",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -126,12 +126,12 @@ const FEATURES: FeatureItem[] = [
     spec: "Dual-band GNSS with LTE-M upload",
     icon: (
       <svg
-        width="18"
-        height="18"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -147,11 +147,11 @@ export function FeaturesSection() {
   return (
     <section
       id="features"
-      className="scroll-mt-16 py-20 lg:py-28 border-t border-border bg-canvas"
+      className="scroll-mt-16 py-20 lg:py-28 border-t border-hairline bg-stone instrument-grid-light"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <Reveal className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-4">
-          <h2 className="text-section text-ink text-balance">
+          <h2 className="font-display text-heading text-ink text-balance">
             What the app monitors and controls
           </h2>
           <p className="text-body text-ink-muted text-pretty">
@@ -160,24 +160,24 @@ export function FeaturesSection() {
           </p>
         </Reveal>
 
-        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10">
+        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-12">
           {FEATURES.map((feature, idx) => (
             <Reveal
               key={feature.title}
               as="article"
-              delay={(idx % 2) * 140}
-              className="border-t border-border pt-6 flex flex-col justify-between gap-5"
+              delay={(idx % 2) * 100}
+              className="border-t border-hairline-strong pt-6 flex flex-col justify-between gap-5"
             >
               <div className="flex flex-col gap-3">
-                <span className="text-primary">{feature.icon}</span>
-                <h3 className="text-body font-semibold text-ink">
+                <span className="text-emerald">{feature.icon}</span>
+                <h3 className="font-display text-body font-semibold text-ink">
                   {feature.title}
                 </h3>
                 <p className="text-body text-ink-muted">
                   {feature.description}
                 </p>
               </div>
-              <p className="text-sm font-medium text-ink-muted tabular-nums">
+              <p className="text-sm font-medium text-emerald tabular-nums">
                 {feature.spec}
               </p>
             </Reveal>

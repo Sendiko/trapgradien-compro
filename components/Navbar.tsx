@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "./BrandLogo";
 
 const NAV_LINKS = [
+  { href: "#workbench", label: "Live control" },
   { href: "#devices", label: "Hardware" },
   { href: "#features", label: "Capabilities" },
   { href: "#screenshots", label: "App views" },
@@ -17,17 +18,19 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const solid = scrolled || mobileOpen;
+
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ease-calm ${
-        scrolled || mobileOpen
-          ? "bg-surface/95 backdrop-blur-md border-b border-border shadow-[0_1px_12px_rgba(17,25,23,0.04)]"
+      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ease-instrument ${
+        solid
+          ? "bg-obsidian/94 backdrop-blur-md border-b border-obsidian-border"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -37,7 +40,7 @@ export function Navbar() {
           className="inline-flex items-center shrink-0 rounded-sm"
           onClick={() => setMobileOpen(false)}
         >
-          <BrandLogo />
+          <BrandLogo inverted />
         </a>
 
         <nav
@@ -48,7 +51,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-ink-muted hover:text-ink transition-colors duration-200 ease-calm whitespace-nowrap"
+              className="text-sm font-medium text-ink-light-muted hover:text-ink-light transition-colors duration-200 ease-instrument whitespace-nowrap"
             >
               {link.label}
             </a>
@@ -58,7 +61,7 @@ export function Navbar() {
         <div className="hidden lg:flex items-center shrink-0">
           <Link
             href="/download"
-            className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2 text-sm font-semibold hover:bg-primary-hover transition-[background-color,transform] duration-200 ease-calm whitespace-nowrap"
+            className="inline-flex items-center justify-center rounded-full bg-emerald-signal text-obsidian px-5 py-2 text-sm font-semibold hover:bg-emerald-signal-hover transition-[background-color,transform] duration-200 ease-instrument whitespace-nowrap"
           >
             Download app
           </Link>
@@ -69,7 +72,7 @@ export function Navbar() {
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink hover:bg-surface-subtle transition-colors duration-200 ease-calm"
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink-light hover:bg-obsidian-raised transition-colors duration-200 ease-instrument"
         >
           {mobileOpen ? (
             <svg
@@ -104,23 +107,23 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="lg:hidden bg-surface border-t border-border px-6 py-5 flex flex-col gap-1"
+          className="lg:hidden bg-obsidian border-t border-obsidian-border px-6 py-5 flex flex-col gap-1"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="py-2.5 text-body font-medium text-ink-muted hover:text-ink transition-colors duration-200 ease-calm"
+              className="py-2.5 text-body font-medium text-ink-light-muted hover:text-ink-light transition-colors duration-200 ease-instrument"
             >
               {link.label}
             </a>
           ))}
-          <div className="pt-4 mt-2 border-t border-border">
+          <div className="pt-4 mt-2 border-t border-obsidian-border">
             <Link
               href="/download"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex w-full items-center justify-center rounded-full bg-primary text-on-primary px-5 py-3 text-sm font-semibold hover:bg-primary-hover transition-colors duration-200 ease-calm"
+              className="inline-flex w-full items-center justify-center rounded-full bg-emerald-signal text-obsidian px-5 py-3 text-sm font-semibold hover:bg-emerald-signal-hover transition-colors duration-200 ease-instrument"
             >
               Download app
             </Link>

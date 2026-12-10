@@ -21,11 +21,11 @@ const ARCHITECTURE_PILLARS = [
 
 export function TeamSection() {
   return (
-    <section id="about" className="scroll-mt-16 py-20 lg:py-28 bg-surface">
+    <section id="about" className="scroll-mt-16 py-20 lg:py-28 bg-stone">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-16 lg:gap-20">
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5">
-            <h2 className="text-section text-ink text-balance">
+            <h2 className="font-display text-heading text-ink text-balance">
               Built for facilities without cloud lock-in
             </h2>
           </div>
@@ -43,10 +43,10 @@ export function TeamSection() {
             <Reveal
               key={pillar.title}
               as="article"
-              delay={idx * 140}
-              className="border-t border-border pt-6 flex flex-col gap-3"
+              delay={idx * 100}
+              className="border-t border-hairline-strong pt-6 flex flex-col gap-3"
             >
-              <h3 className="text-body font-semibold text-ink">
+              <h3 className="font-display text-body font-semibold text-ink">
                 {pillar.title}
               </h3>
               <p className="text-body text-ink-muted">{pillar.description}</p>
@@ -56,13 +56,13 @@ export function TeamSection() {
 
         <Reveal
           delay={100}
-          className="rounded-2xl bg-surface-subtle border border-border px-8 py-10 sm:px-12 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+          className="rounded-2xl bg-obsidian text-ink-light border border-obsidian-border instrument-grid-dark px-8 py-12 sm:px-12 sm:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8"
         >
-          <div className="flex flex-col gap-2 max-w-xl">
-            <h2 className="text-section text-ink text-balance">
+          <div className="flex flex-col gap-3 max-w-xl">
+            <h2 className="font-display text-heading text-ink-light text-balance">
               Deploy TrapGradien on Android
             </h2>
-            <p className="text-body text-ink-muted text-pretty">
+            <p className="text-body text-ink-light-muted text-pretty">
               Download the signed v1.0.0 APK directly from GitHub Releases with
               SHA-256 verification and installation documentation.
             </p>
@@ -70,7 +70,7 @@ export function TeamSection() {
           <div className="shrink-0">
             <Link
               href="/download"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary text-on-primary px-7 py-3.5 text-sm font-semibold hover:bg-primary-hover transition-[background-color,transform] duration-200 ease-calm"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-emerald-signal text-obsidian px-7 py-3.5 text-sm font-semibold hover:bg-emerald-signal-hover transition-[background-color,transform] duration-200 ease-instrument"
             >
               Go to Android release
               <svg

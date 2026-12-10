@@ -17,7 +17,7 @@ const SCREENSHOT_GROUPS: ReadonlyArray<{
 }> = [
   {
     id: "monitoring",
-    label: "Overview and controls",
+    label: "Room telemetry",
     items: [
       {
         title: "Home dashboard",
@@ -44,7 +44,7 @@ const SCREENSHOT_GROUPS: ReadonlyArray<{
   },
   {
     id: "fleet",
-    label: "Clusters and field routes",
+    label: "Clusters and GPS",
     items: [
       {
         title: "Cluster map and unit list",
@@ -78,15 +78,15 @@ export function ScreenshotsSection() {
   return (
     <section
       id="screenshots"
-      className="scroll-mt-16 py-20 lg:py-28 bg-surface-deep text-ink-on-deep"
+      className="scroll-mt-16 py-20 lg:py-28 bg-obsidian text-ink-light instrument-grid-dark"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 lg:mb-16">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 lg:mb-20">
           <div className="flex flex-col gap-3 max-w-2xl">
-            <h2 className="text-section text-ink-on-deep text-balance">
-              Inside the mobile app
+            <h2 className="font-display text-heading text-ink-light text-balance">
+              Inside Cloud Gradien
             </h2>
-            <p className="text-body text-ink-on-deep-muted text-pretty">
+            <p className="text-body text-ink-light-muted text-pretty">
               Real screens from Cloud Gradien v1.0.0 covering cluster oversight,
               live sensor telemetry, hardware controls, and alerts.
             </p>
@@ -95,7 +95,7 @@ export function ScreenshotsSection() {
           <div
             role="tablist"
             aria-label="App screenshot collections"
-            className="inline-grid grid-cols-2 rounded-full bg-surface-deep-elevated border border-border-deep p-1 gap-1 self-start lg:self-auto"
+            className="grid grid-cols-2 w-full sm:w-auto sm:inline-grid rounded-full bg-obsidian-raised border border-obsidian-border p-1 gap-1 self-start lg:self-auto"
           >
             {SCREENSHOT_GROUPS.map((group, idx) => {
               const active = idx === groupIndex;
@@ -106,10 +106,10 @@ export function ScreenshotsSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setGroupIndex(idx)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-[background-color,color] duration-200 ease-calm whitespace-nowrap ${
+                  className={`px-3.5 sm:px-5 py-2 rounded-full text-sm font-medium transition-[background-color,color] duration-200 ease-instrument whitespace-nowrap text-center ${
                     active
-                      ? "bg-surface text-ink"
-                      : "text-ink-on-deep-muted hover:text-ink-on-deep"
+                      ? "bg-emerald-signal text-obsidian"
+                      : "text-ink-light-muted hover:text-ink-light"
                   }`}
                 >
                   {group.label}
@@ -124,12 +124,14 @@ export function ScreenshotsSection() {
             <Reveal
               key={shot.src}
               as="figure"
-              delay={idx * 140}
-              className="flex flex-col gap-5"
+              delay={idx * 100}
+              className={`flex flex-col gap-6 ${
+                idx === 1 ? "md:-mt-6" : ""
+              }`}
             >
-              <div className="rounded-2xl bg-surface-deep-elevated border border-border-deep p-6 sm:p-7 flex items-center justify-center">
-                <div className="w-full max-w-[240px] rounded-[30px] bg-[#081914] p-2 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.5)]">
-                  <div className="rounded-[22px] overflow-hidden bg-surface">
+              <div className="rounded-2xl bg-obsidian-raised border border-obsidian-border p-6 sm:p-8 flex items-center justify-center">
+                <div className="w-full max-w-[244px] rounded-[30px] bg-[#040D0A] p-2 shadow-[0_28px_56px_-18px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-instrument hover:-translate-y-1">
+                  <div className="rounded-[22px] overflow-hidden bg-alabaster">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={shot.src}
@@ -139,11 +141,11 @@ export function ScreenshotsSection() {
                   </div>
                 </div>
               </div>
-              <figcaption className="flex flex-col gap-1.5">
-                <h3 className="text-body font-semibold text-ink-on-deep">
+              <figcaption className="flex flex-col gap-2">
+                <h3 className="font-display text-body font-semibold text-ink-light">
                   {shot.title}
                 </h3>
-                <p className="text-sm text-ink-on-deep-muted">
+                <p className="text-body text-ink-light-muted">
                   {shot.description}
                 </p>
               </figcaption>

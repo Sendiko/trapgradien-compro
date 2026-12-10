@@ -4,20 +4,23 @@ import { Reveal } from "./Reveal";
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-canvas border-t border-border">
+    <footer
+      id="contact"
+      className="bg-obsidian text-ink-light border-t border-obsidian-border"
+    >
       <Reveal className="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-border">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-obsidian-border">
           <div className="md:col-span-5 flex flex-col gap-4">
             <Link href="/" className="inline-flex items-center self-start">
-              <BrandLogo size={26} compact />
+              <BrandLogo size={26} inverted compact />
             </Link>
-            <p className="text-sm text-ink-muted max-w-[38ch]">
+            <p className="text-sm text-ink-light-muted max-w-[38ch]">
               Air quality monitoring and HEPA purifier control for stationary
               facilities and portable field deployments.
             </p>
             <a
               href="mailto:hello@trapgradien.io"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover transition-colors duration-200 ease-calm self-start pt-1"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-signal hover:text-emerald-signal-hover transition-colors duration-200 ease-instrument self-start pt-1"
             >
               <svg
                 width="16"
@@ -38,12 +41,20 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h2 className="text-sm font-semibold text-ink">Platform</h2>
-            <ul className="flex flex-col gap-2.5 text-sm text-ink-muted">
+            <h2 className="text-sm font-semibold text-ink-light">Platform</h2>
+            <ul className="flex flex-col gap-2.5 text-sm text-ink-light-muted">
+              <li>
+                <Link
+                  href="/#workbench"
+                  className="hover:text-ink-light transition-colors duration-200 ease-instrument"
+                >
+                  Live control
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/#devices"
-                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                  className="hover:text-ink-light transition-colors duration-200 ease-instrument"
                 >
                   Supported hardware
                 </Link>
@@ -51,7 +62,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#features"
-                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                  className="hover:text-ink-light transition-colors duration-200 ease-instrument"
                 >
                   Capabilities
                 </Link>
@@ -59,7 +70,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#screenshots"
-                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                  className="hover:text-ink-light transition-colors duration-200 ease-instrument"
                 >
                   App views
                 </Link>
@@ -67,7 +78,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#how-it-works"
-                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                  className="hover:text-ink-light transition-colors duration-200 ease-instrument"
                 >
                   Three-step setup
                 </Link>
@@ -76,12 +87,14 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 flex flex-col gap-3">
-            <h2 className="text-sm font-semibold text-ink">Android release</h2>
-            <ul className="flex flex-col gap-2.5 text-sm text-ink-muted">
+            <h2 className="text-sm font-semibold text-ink-light">
+              Android release
+            </h2>
+            <ul className="flex flex-col gap-2.5 text-sm text-ink-light-muted">
               <li>
                 <Link
                   href="/download"
-                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                  className="hover:text-ink-light transition-colors duration-200 ease-instrument"
                 >
                   Download APK (v1.0.0)
                 </Link>
@@ -89,7 +102,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/download#install-steps"
-                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                  className="hover:text-ink-light transition-colors duration-200 ease-instrument"
                 >
                   Installation steps
                 </Link>
@@ -97,7 +110,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/download#docs"
-                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                  className="hover:text-ink-light transition-colors duration-200 ease-instrument"
                 >
                   System requirements and changelog
                 </Link>
@@ -107,7 +120,7 @@ export function Footer() {
                   href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-ink transition-colors duration-200 ease-calm"
+                  className="hover:text-ink-light transition-colors duration-200 ease-instrument"
                 >
                   GitHub Releases
                 </a>
@@ -117,7 +130,7 @@ export function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-sm text-ink-muted">
+          <p className="text-sm text-ink-light-muted">
             © 2026 TrapGradien Inc. All rights reserved.
           </p>
 
@@ -127,7 +140,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="TrapGradien on GitHub"
-              className="w-9 h-9 rounded-full bg-surface border border-border flex items-center justify-center text-ink-muted hover:text-ink hover:border-border-strong transition-colors duration-200 ease-calm"
+              className="w-9 h-9 rounded-full bg-obsidian-raised border border-obsidian-border flex items-center justify-center text-ink-light-muted hover:text-ink-light hover:border-emerald-signal transition-colors duration-200 ease-instrument"
             >
               <svg
                 width="16"
@@ -146,7 +159,7 @@ export function Footer() {
             <a
               href="mailto:hello@trapgradien.io"
               aria-label="Email TrapGradien"
-              className="w-9 h-9 rounded-full bg-surface border border-border flex items-center justify-center text-ink-muted hover:text-ink hover:border-border-strong transition-colors duration-200 ease-calm"
+              className="w-9 h-9 rounded-full bg-obsidian-raised border border-obsidian-border flex items-center justify-center text-ink-light-muted hover:text-ink-light hover:border-emerald-signal transition-colors duration-200 ease-instrument"
             >
               <svg
                 width="16"

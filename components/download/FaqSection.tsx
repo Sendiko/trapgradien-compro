@@ -44,59 +44,59 @@ export function FaqSection() {
   };
 
   return (
-    <section className="py-20 lg:py-24 bg-canvas border-t border-border">
+    <section className="py-20 lg:py-24 bg-stone border-t border-hairline">
       <div className="max-w-4xl mx-auto px-6 lg:px-10">
         <Reveal className="mb-10 flex flex-col gap-3">
-          <h2 className="text-section text-ink text-balance">
+          <h2 className="font-display text-heading text-ink text-balance">
             Frequently asked questions
           </h2>
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal delay={100}>
           <div
-            className="divide-y divide-border border-y border-border"
+            className="divide-y divide-hairline border-y border-hairline"
             id="faq-accordion"
           >
-          {FAQ_ITEMS.map((item, index) => {
-            const isExpanded = Boolean(openIndices[index]);
-            return (
-              <div key={item.question}>
-                <button
-                  type="button"
-                  aria-expanded={isExpanded}
-                  onClick={() => toggleItem(index)}
-                  className="w-full py-5 flex items-center justify-between gap-6 text-left text-ink hover:text-primary transition-colors duration-200 ease-calm"
-                >
-                  <span className="text-body font-semibold">
-                    {item.question}
-                  </span>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className={`shrink-0 text-primary transition-transform duration-200 ease-calm ${
-                      isExpanded ? "rotate-180" : "rotate-0"
-                    }`}
+            {FAQ_ITEMS.map((item, index) => {
+              const isExpanded = Boolean(openIndices[index]);
+              return (
+                <div key={item.question}>
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() => toggleItem(index)}
+                    className="w-full py-5 flex items-center justify-between gap-6 text-left text-ink hover:text-emerald transition-colors duration-200 ease-instrument"
                   >
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </button>
-                {isExpanded && (
-                  <div className="pb-6 pr-8">
-                    <p className="text-body text-ink-muted max-w-[62ch]">
-                      {item.answer}
-                    </p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                    <span className="font-display text-body font-semibold">
+                      {item.question}
+                    </span>
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className={`shrink-0 text-emerald transition-transform duration-200 ease-instrument ${
+                        isExpanded ? "rotate-180" : "rotate-0"
+                      }`}
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  {isExpanded && (
+                    <div className="pb-6 pr-8">
+                      <p className="text-body text-ink-muted max-w-[62ch]">
+                        {item.answer}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </Reveal>
       </div>

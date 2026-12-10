@@ -1,62 +1,65 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Architectural Alabaster & Deep Alpine Emerald Palette */
-  --color-canvas: #F5F7F6;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #EDF1EE;
-  --color-surface-deep: #0D2D23;
-  --color-surface-deep-elevated: #143B2F;
+  /* Atmospheric Instrument Precision: Deep Pine Ink & Architectural Stone */
+  --color-obsidian: #081712;
+  --color-obsidian-raised: #0F241D;
+  --color-obsidian-border: #1F3B31;
 
-  --color-ink: #111917;
-  --color-ink-muted: #4A5753;
-  --color-ink-on-deep: #F3F7F5;
-  --color-ink-on-deep-muted: #B6C9C1;
+  --color-stone: #F2F4F2;
+  --color-stone-deep: #E4EAE6;
+  --color-alabaster: #FFFFFF;
 
-  --color-primary: #145C46;
-  --color-primary-hover: #0E4736;
-  --color-on-primary: #FFFFFF;
-  --color-accent-tint: #E2EFE9;
+  --color-ink: #0E1714;
+  --color-ink-muted: #475650;
+  --color-ink-light: #F4F7F5;
+  --color-ink-light-muted: #A4B7AF;
 
-  --color-border: #DCE3DF;
-  --color-border-strong: #C2CEC7;
-  --color-border-deep: #214D3E;
+  --color-emerald: #125E46;
+  --color-emerald-hover: #0C4735;
+  --color-on-emerald: #FFFFFF;
+  --color-emerald-signal: #5ED3A0;
+  --color-emerald-signal-hover: #7CE2B5;
+  --color-emerald-tint: #DFECE5;
 
-  /* Typography Families (2 max: primary sans + code mono) */
+  --color-hairline: #D4DCD7;
+  --color-hairline-strong: #B5C2BB;
+
+  /* Typography Families (2 max: architectural display + clean body sans) */
+  --font-display: var(--font-display-app), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-sans-app), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono-app), ui-monospace, SFMono-Regular, monospace;
 
-  /* Disciplined Scale: 3 body steps + exempt hero/brand */
-  --text-hero: clamp(2.5rem, 5.5vw, 4.375rem);
-  --text-hero--line-height: 1.04;
-  --text-hero--letter-spacing: -0.035em;
+  /* Strict 3-size body scale + exempt hero display and navbar brand */
+  --text-hero: clamp(3rem, 6.2vw, 5.25rem);
+  --text-hero--line-height: 0.96;
+  --text-hero--letter-spacing: -0.04em;
   --text-hero--font-weight: 700;
 
-  --text-brand: 1.1875rem;
-  --text-brand--line-height: 1.2;
-  --text-brand--letter-spacing: -0.025em;
+  --text-brand: 1.25rem;
+  --text-brand--line-height: 1.1;
+  --text-brand--letter-spacing: -0.03em;
   --text-brand--font-weight: 700;
 
-  --text-section: clamp(1.75rem, 3vw, 2.25rem);
-  --text-section--line-height: 1.15;
-  --text-section--letter-spacing: -0.028em;
-  --text-section--font-weight: 700;
+  --text-heading: clamp(1.875rem, 3.2vw, 2.625rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.032em;
+  --text-heading--font-weight: 600;
 
-  --text-body: 1rem;
-  --text-body--line-height: 1.62;
-  --text-body--letter-spacing: -0.005em;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: -0.006em;
 
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.48;
   --text-sm--letter-spacing: 0em;
 
-  /* Easing */
-  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Calibrated Motion */
+  --ease-instrument: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    background-color: var(--color-canvas);
+    background-color: var(--color-stone);
     color: var(--color-ink);
   }
 
@@ -65,32 +68,61 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-emerald);
     outline-offset: 2px;
   }
-}
-
-.hero-atmosphere {
-  background:
-    radial-gradient(
-      90% 60% at 50% 0%,
-      rgba(20, 92, 70, 0.085) 0%,
-      rgba(226, 239, 233, 0.42) 38%,
-      rgba(245, 247, 246, 0) 76%
-    ),
-    linear-gradient(180deg, #EEF3F0 0%, #F5F7F6 48%, #F5F7F6 100%);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+/* Subtle architectural grid hairline pattern for instrument stages */
+.instrument-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(164, 183, 175, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(164, 183, 175, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.instrument-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(14, 23, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 23, 20, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Staggered hero entrance that remains fully visible at rest */
+@keyframes heroRise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: heroRise 720ms var(--ease-instrument) both;
+}
+
+.hero-enter-delay-1 {
+  animation: heroRise 720ms var(--ease-instrument) 110ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: heroRise 720ms var(--ease-instrument) 210ms both;
+}
+
+/* Scroll reveal */
 .reveal-element {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 22px, 0);
   transition-property: opacity, transform;
-  transition-duration: 900ms;
-  transition-timing-function: var(--ease-calm);
+  transition-duration: 700ms;
+  transition-timing-function: var(--ease-instrument);
   will-change: opacity, transform;
 }
 
@@ -100,15 +132,42 @@
   will-change: auto;
 }
 
+/* Animated particulate flow stream inside interactive workbench */
+@keyframes airflowDrift {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.airflow-line {
+  stroke-dasharray: 8 8;
+  animation: airflowDrift var(--flow-duration, 2.4s) linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .reveal-element {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .airflow-line {
+    animation: none !important;
   }
 
   *,

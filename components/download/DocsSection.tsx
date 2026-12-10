@@ -17,18 +17,19 @@ const RELEASE_HIGHLIGHTS = [
 
 export function DocsSection() {
   return (
-    <section id="docs" className="scroll-mt-16 py-20 lg:py-24 bg-surface">
+    <section id="docs" className="scroll-mt-16 py-20 lg:py-24 bg-alabaster">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
-        {/* System Requirements */}
         <Reveal className="lg:col-span-5 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <h2 className="text-section text-ink">System requirements</h2>
+            <h2 className="font-display text-heading text-ink">
+              System requirements
+            </h2>
             <p className="text-body text-ink-muted">
               Minimum Android specifications for TrapGradien v1.0.0.
             </p>
           </div>
 
-          <dl className="divide-y divide-border border-y border-border">
+          <dl className="divide-y divide-hairline border-y border-hairline">
             {SYSTEM_REQUIREMENTS.map((req) => (
               <div
                 key={req.label}
@@ -47,24 +48,25 @@ export function DocsSection() {
           </dl>
         </Reveal>
 
-        {/* Release Notes */}
-        <Reveal delay={140} className="lg:col-span-7 flex flex-col gap-6">
+        <Reveal delay={100} className="lg:col-span-7 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <h2 className="text-section text-ink">Release notes for v1.0.0</h2>
+            <h2 className="font-display text-heading text-ink">
+              Release notes for v1.0.0
+            </h2>
             <p className="text-body text-ink-muted">
               Released Nov 24, 2026 under tag v1.0.0-stable with full telemetry
               and device control parity for both hardware lines.
             </p>
           </div>
 
-          <ul className="divide-y divide-border border-y border-border">
+          <ul className="divide-y divide-hairline border-y border-hairline">
             {RELEASE_HIGHLIGHTS.map((highlight) => (
               <li
                 key={highlight}
                 className="py-4 flex items-start gap-3 text-body text-ink-muted"
               >
                 <span
-                  className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2.5"
+                  className="w-1.5 h-1.5 rounded-full bg-emerald shrink-0 mt-2.5"
                   aria-hidden="true"
                 />
                 <span>{highlight}</span>
@@ -77,7 +79,7 @@ export function DocsSection() {
               href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover transition-colors duration-200 ease-calm"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-emerald hover:text-emerald-hover transition-colors duration-200 ease-instrument"
             >
               View full changelog on GitHub
               <svg

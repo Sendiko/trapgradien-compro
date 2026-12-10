@@ -31,11 +31,11 @@ export function InstallStepsSection() {
   return (
     <section
       id="install-steps"
-      className="scroll-mt-16 py-20 lg:py-24 bg-canvas border-y border-border"
+      className="scroll-mt-16 py-20 lg:py-24 bg-stone border-b border-hairline"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-14 flex flex-col gap-3">
-          <h2 className="text-section text-ink text-balance">
+          <h2 className="font-display text-heading text-ink text-balance">
             Install in three steps
           </h2>
           <p className="text-body text-ink-muted text-pretty">
@@ -49,13 +49,15 @@ export function InstallStepsSection() {
             <Reveal
               key={item.step}
               as="li"
-              delay={idx * 140}
-              className="border-t border-border-strong pt-6 flex flex-col gap-3"
+              delay={idx * 100}
+              className="border-t border-hairline-strong pt-6 flex flex-col gap-3"
             >
-              <span className="text-sm font-semibold text-primary tabular-nums">
+              <span className="text-sm font-semibold text-emerald tabular-nums">
                 {item.step}
               </span>
-              <h3 className="text-body font-semibold text-ink">{item.title}</h3>
+              <h3 className="font-display text-body font-semibold text-ink">
+                {item.title}
+              </h3>
               <p className="text-body text-ink-muted">{item.description}</p>
             </Reveal>
           ))}

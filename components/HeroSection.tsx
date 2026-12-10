@@ -1,24 +1,39 @@
 import Link from "next/link";
-import { HeroPhoneMockup } from "./HeroPhoneMockup";
 
 export function HeroSection() {
   return (
-    <section className="hero-atmosphere pt-24 pb-16 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col items-center text-center gap-10 lg:gap-14">
-        <div className="flex flex-col items-center gap-6 max-w-4xl">
-          <h1 className="text-hero text-ink text-balance">
+    <section className="relative min-h-[100dvh] w-full bg-obsidian text-ink-light overflow-hidden flex items-end lg:items-center">
+      {/* Full-bleed art-directed studio photograph bleeding cleanly to y = 0 */}
+      <div className="absolute inset-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/hero-atmosphere.jpg"
+          alt="TrapGradien TG-S400 matte ceramic air purifier with anodized forest-green metallic ring on a dark basalt bench"
+          className="w-full h-full object-cover object-[74%_24%] sm:object-[72%_center] lg:object-right block"
+        />
+        {/* Clean directional tonal shaping only where text meets the edge on smaller viewports */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/15 lg:bg-gradient-to-r lg:from-obsidian/90 lg:via-obsidian/45 lg:to-transparent"
+        />
+      </div>
+
+      {/* Foreground architectural typography clearing */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 pt-28 pb-14 sm:pb-20 lg:py-32">
+        <div className="max-w-2xl flex flex-col items-start gap-6">
+          <h1 className="hero-enter font-display text-hero text-ink-light text-balance">
             Clean air hardware, controlled from Android.
           </h1>
 
-          <p className="text-body text-ink-muted text-pretty max-w-[54ch]">
-            Pair stationary HEPA purifiers and portable air sensors over Wi-Fi,
-            BLE, or LTE-M to inspect room air quality in real time.
+          <p className="hero-enter-delay-1 text-body text-ink-light-muted text-pretty max-w-[46ch]">
+            Pair stationary HEPA purifiers and portable particulate sensors over
+            Wi-Fi, BLE, or LTE-M to inspect room air in real time.
           </p>
 
-          <div className="pt-2">
+          <div className="hero-enter-delay-2 pt-2">
             <Link
               href="/download"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary text-on-primary px-7 py-3.5 text-sm font-semibold hover:bg-primary-hover transition-[background-color,transform] duration-200 ease-calm shadow-[0_8px_24px_-8px_rgba(20,92,70,0.45)]"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-emerald-signal text-obsidian px-7 py-3.5 text-sm font-semibold hover:bg-emerald-signal-hover transition-[background-color,transform] duration-200 ease-instrument"
             >
               Download for Android
               <svg
@@ -37,8 +52,6 @@ export function HeroSection() {
             </Link>
           </div>
         </div>
-
-        <HeroPhoneMockup />
       </div>
     </section>
   );

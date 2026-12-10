@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 
 const DOWNLOAD_NAV_LINKS = [
-  { href: "/", label: "Home", external: false },
-  { href: "/#devices", label: "Hardware", external: false },
-  { href: "#download", label: "Release", external: false },
-  { href: "#install-steps", label: "Install", external: false },
-  { href: "#docs", label: "Documentation", external: false },
+  { href: "/", label: "Home" },
+  { href: "/#devices", label: "Hardware" },
+  { href: "#download", label: "Release" },
+  { href: "#install-steps", label: "Install" },
+  { href: "#docs", label: "Documentation" },
 ] as const;
 
 export function DownloadNavbar() {
@@ -23,11 +23,13 @@ export function DownloadNavbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const solid = scrolled || mobileOpen;
+
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ease-calm ${
-        scrolled || mobileOpen
-          ? "bg-surface/95 backdrop-blur-md border-b border-border shadow-[0_1px_12px_rgba(17,25,23,0.04)]"
+      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ease-instrument ${
+        solid
+          ? "bg-obsidian/94 backdrop-blur-md border-b border-obsidian-border"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -37,7 +39,7 @@ export function DownloadNavbar() {
           className="inline-flex items-center shrink-0 rounded-sm"
           onClick={() => setMobileOpen(false)}
         >
-          <BrandLogo />
+          <BrandLogo inverted />
         </Link>
 
         <nav
@@ -49,10 +51,10 @@ export function DownloadNavbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors duration-200 ease-calm whitespace-nowrap ${
+                className={`text-sm font-medium transition-colors duration-200 ease-instrument whitespace-nowrap ${
                   link.href === "#download"
-                    ? "text-ink font-semibold"
-                    : "text-ink-muted hover:text-ink"
+                    ? "text-ink-light font-semibold"
+                    : "text-ink-light-muted hover:text-ink-light"
                 }`}
               >
                 {link.label}
@@ -61,7 +63,7 @@ export function DownloadNavbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-ink-muted hover:text-ink transition-colors duration-200 ease-calm whitespace-nowrap"
+                className="text-sm font-medium text-ink-light-muted hover:text-ink-light transition-colors duration-200 ease-instrument whitespace-nowrap"
               >
                 {link.label}
               </Link>
@@ -74,7 +76,7 @@ export function DownloadNavbar() {
             href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2 text-sm font-semibold hover:bg-primary-hover transition-[background-color,transform] duration-200 ease-calm whitespace-nowrap"
+            className="inline-flex items-center justify-center rounded-full bg-emerald-signal text-obsidian px-5 py-2 text-sm font-semibold hover:bg-emerald-signal-hover transition-[background-color,transform] duration-200 ease-instrument whitespace-nowrap"
           >
             Get APK
           </a>
@@ -87,7 +89,7 @@ export function DownloadNavbar() {
           }
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink hover:bg-surface-subtle transition-colors duration-200 ease-calm"
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink-light hover:bg-obsidian-raised transition-colors duration-200 ease-instrument"
         >
           {mobileOpen ? (
             <svg
@@ -122,7 +124,7 @@ export function DownloadNavbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="lg:hidden bg-surface border-t border-border px-6 py-5 flex flex-col gap-1"
+          className="lg:hidden bg-obsidian border-t border-obsidian-border px-6 py-5 flex flex-col gap-1"
         >
           {DOWNLOAD_NAV_LINKS.map((link) =>
             link.href.startsWith("#") ? (
@@ -130,7 +132,7 @@ export function DownloadNavbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 text-body font-medium text-ink-muted hover:text-ink transition-colors duration-200 ease-calm"
+                className="py-2.5 text-body font-medium text-ink-light-muted hover:text-ink-light transition-colors duration-200 ease-instrument"
               >
                 {link.label}
               </a>
@@ -139,19 +141,19 @@ export function DownloadNavbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 text-body font-medium text-ink-muted hover:text-ink transition-colors duration-200 ease-calm"
+                className="py-2.5 text-body font-medium text-ink-light-muted hover:text-ink-light transition-colors duration-200 ease-instrument"
               >
                 {link.label}
               </Link>
             )
           )}
-          <div className="pt-4 mt-2 border-t border-border">
+          <div className="pt-4 mt-2 border-t border-obsidian-border">
             <a
               href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex w-full items-center justify-center rounded-full bg-primary text-on-primary px-5 py-3 text-sm font-semibold hover:bg-primary-hover transition-colors duration-200 ease-calm"
+              className="inline-flex w-full items-center justify-center rounded-full bg-emerald-signal text-obsidian px-5 py-3 text-sm font-semibold hover:bg-emerald-signal-hover transition-colors duration-200 ease-instrument"
             >
               Get APK
             </a>
