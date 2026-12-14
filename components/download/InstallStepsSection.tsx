@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import type { ReleaseInfo } from "@/lib/github-release";
 
 interface InstallStep {
   step: string;
@@ -6,28 +7,26 @@ interface InstallStep {
   description: string;
 }
 
-const INSTALL_STEPS: InstallStep[] = [
-  {
-    step: "Step 1",
-    title: "Download and verify the APK",
-    description:
-      "Save trapgradien-v1.0.0.apk from GitHub Releases and optionally compare its SHA-256 hash against the checksum above.",
-  },
-  {
-    step: "Step 2",
-    title: "Approve Android package install",
-    description:
-      "Open the APK from your downloads folder and grant your browser or file manager permission to install the signed package.",
-  },
-  {
-    step: "Step 3",
-    title: "Scan your unit's QR code",
-    description:
-      "Launch TrapGradien and scan the serial label on a TG-S400 or AG-M120 unit to begin receiving live sensor telemetry.",
-  },
-];
-
-export function InstallStepsSection() {
+export function InstallStepsSection({ release }: { release: ReleaseInfo }) {
+  const installSteps: InstallStep[] = [
+    {
+      step: "Step 1",
+      title: "Download and verify the APK",
+      description: `Save ${release.apkName} from GitHub Releases and optionally compare its SHA-256 hash against the checksum above.`,
+    },
+    {
+      step: "Step 2",
+      title: "Approve Android package install",
+      description:
+        "Open the APK from your downloads folder and grant your browser or file manager permission to install the signed package.",
+    },
+    {
+      step: "Step 3",
+      title: "Scan your unit's QR code",
+      description:
+        "Launch TrapGradien and scan the serial label on a TG-S400 or AG-M120 unit to begin receiving live sensor telemetry.",
+    },
+  ];
   return (
     <section
       id="install-steps"
@@ -45,7 +44,7 @@ export function InstallStepsSection() {
         </Reveal>
 
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-          {INSTALL_STEPS.map((item, idx) => (
+          {installSteps.map((item, idx) => (
             <Reveal
               key={item.step}
               as="li"

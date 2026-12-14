@@ -2,36 +2,35 @@
 
 import { useState } from "react";
 import { Reveal } from "@/components/Reveal";
+import type { ReleaseInfo } from "@/lib/github-release";
 
 interface FaqItem {
   question: string;
   answer: string;
 }
 
-const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: "How do I verify the APK downloaded from GitHub Releases?",
-    answer:
-      "Every release includes a SHA-256 checksum published alongside the APK asset. Compare the checksum of your downloaded file against the release manifest before installing.",
-  },
-  {
-    question: "When will Google Play and the App Store be available?",
-    answer:
-      "Both store listings are currently in final review. Direct GitHub Releases builds receive the exact same signed features and security updates ahead of store rollout.",
-  },
-  {
-    question: "Can I monitor units locally without cloud connectivity?",
-    answer:
-      "Yes. TrapGradien pairs directly over Bluetooth Low Energy (BLE 5.0+) for local telemetry inspection even when Wi-Fi or cellular connectivity is unavailable.",
-  },
-  {
-    question: "Which hardware units are supported in v1.0.0?",
-    answer:
-      "Version 1.0.0 supports both the TrapGradien TG-S400 stationary purifier and the AirGradien AG-M120 portable monitor with unified cluster and alert controls.",
-  },
-];
-
-export function FaqSection() {
+export function FaqSection({ release }: { release: ReleaseInfo }) {
+  const faqItems: FaqItem[] = [
+    {
+      question: "How do I verify the APK downloaded from GitHub Releases?",
+      answer:
+        "Every release includes a SHA-256 checksum published alongside the APK asset. Compare the checksum of your downloaded file against the release manifest before installing.",
+    },
+    {
+      question: "When will Google Play and the App Store be available?",
+      answer:
+        "Both store listings are currently in final review. Direct GitHub Releases builds receive the exact same signed features and security updates ahead of store rollout.",
+    },
+    {
+      question: "Can I monitor units locally without cloud connectivity?",
+      answer:
+        "Yes. TrapGradien pairs directly over Bluetooth Low Energy (BLE 5.0+) for local telemetry inspection even when Wi-Fi or cellular connectivity is unavailable.",
+    },
+    {
+      question: `Which hardware units are supported in ${release.version}?`,
+      answer: `Release ${release.version} supports both the TrapGradien TG-S400 stationary purifier and the AirGradien AG-M120 portable monitor with unified cluster and alert controls.`,
+    },
+  ];
   const [openIndices, setOpenIndices] = useState<Record<number, boolean>>({
     0: true,
   });
@@ -57,7 +56,7 @@ export function FaqSection() {
             className="divide-y divide-hairline border-y border-hairline"
             id="faq-accordion"
           >
-            {FAQ_ITEMS.map((item, index) => {
+            {faqItems.map((item, index) => {
               const isExpanded = Boolean(openIndices[index]);
               return (
                 <div key={item.question}>

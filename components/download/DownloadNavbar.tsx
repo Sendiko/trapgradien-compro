@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
+import type { ReleaseInfo } from "@/lib/github-release";
 
 const DOWNLOAD_NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -12,7 +13,7 @@ const DOWNLOAD_NAV_LINKS = [
   { href: "#docs", label: "Documentation" },
 ] as const;
 
-export function DownloadNavbar() {
+export function DownloadNavbar({ release }: { release: ReleaseInfo }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -73,7 +74,7 @@ export function DownloadNavbar() {
 
         <div className="hidden lg:flex items-center shrink-0">
           <a
-            href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+            href={release.downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-full bg-emerald-signal text-obsidian px-5 py-2 text-sm font-semibold hover:bg-emerald-signal-hover transition-[background-color,transform] duration-200 ease-instrument whitespace-nowrap"
@@ -149,7 +150,7 @@ export function DownloadNavbar() {
           )}
           <div className="pt-4 mt-2 border-t border-obsidian-border">
             <a
-              href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+              href={release.downloadUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}

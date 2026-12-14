@@ -1,24 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import type { ReleaseInfo } from "@/lib/github-release";
 
-const SHA256_CHECKSUM =
-  "8f9c2e41b07d94a6e31c55f802b4d91a7c13a1b9e4f0c2d8a6b3e1f7c4d29a1b";
-
-const RELEASE_META = [
-  { label: "Version", value: "v1.0.0", tabular: true },
-  { label: "Package size", value: "42.8 MB", tabular: true },
-  { label: "Released", value: "Nov 24, 2026", tabular: true },
-  { label: "Requirements", value: "Android 10.0+, BLE 5.0+", tabular: false },
-  { label: "Supported units", value: "TG-S400 and AG-M120", tabular: false },
-] as const;
-
-export function DownloadHeroSection() {
+export function DownloadHeroSection({ release }: { release: ReleaseInfo }) {
   const [copied, setCopied] = useState(false);
 
+  const releaseMeta = [
+    { label: "Version", value: release.version, tabular: true },
+    { label: "Package size", value: release.apkSize, tabular: true },
+    { label: "Released", value: release.publishedAt, tabular: true },
+    { label: "Requirements", value: "Android 10.0+, BLE 5.0+", tabular: false },
+    { label: "Supported units", value: "TG-S400 and AG-M120", tabular: false },
+  ] as const;
+
   const handleCopyChecksum = async () => {
+    if (!release.sha256) return;
     try {
-      await navigator.clipboard.writeText(SHA256_CHECKSUM);
+      await navigator.clipboard.writeText(release.sha256);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -39,7 +38,7 @@ export function DownloadHeroSection() {
               Download TrapGradien for Android
             </h1>
             <p className="hero-enter-delay-1 text-body text-ink-light-muted text-pretty max-w-[54ch]">
-              Signed APK build (v1.0.0) for pairing and managing TG-S400
+              Signed APK build ({release.version}) for pairing and managing TG-S400
               stationary HEPA purifiers and AG-M120 portable air monitors over
               BLE, Wi-Fi, or LTE-M.
             </p>
@@ -47,7 +46,7 @@ export function DownloadHeroSection() {
 
           <div className="hero-enter-delay-2 shrink-0">
             <a
-              href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+              href={release.downloadUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 rounded-full bg-emerald-signal text-obsidian px-7 py-3.5 text-sm font-semibold hover:bg-emerald-signal-hover transition-[background-color,transform] duration-200 ease-instrument"
@@ -74,7 +73,7 @@ export function DownloadHeroSection() {
         <div className="bg-obsidian-raised rounded-2xl border border-obsidian-border overflow-hidden">
           <div className="px-6 sm:px-8 py-4 border-b border-obsidian-border flex flex-wrap items-center justify-between gap-3">
             <span className="font-display text-body font-semibold text-ink-light tabular-nums">
-              trapgradien-v1.0.0.apk
+              {release.apkName}
             </span>
             <span className="text-sm font-medium text-emerald-signal">
               Signed production build
@@ -83,7 +82,7 @@ export function DownloadHeroSection() {
 
           <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <dl className="lg:col-span-7 divide-y divide-obsidian-border">
-              {RELEASE_META.map((item) => (
+              {releaseMeta.map((item) => (
                 <div
                   key={item.label}
                   className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4"
@@ -107,46 +106,48 @@ export function DownloadHeroSection() {
                 <span className="text-sm font-medium text-ink-light-muted">
                   SHA-256 checksum
                 </span>
-                <button
-                  type="button"
-                  onClick={handleCopyChecksum}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-signal hover:text-emerald-signal-hover transition-colors duration-200 ease-instrument"
-                >
-                  {copied ? (
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 6L9 17l-5-5" />
-                    </svg>
-                  ) : (
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="9" y="9" width="13" height="13" rx="2" />
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                    </svg>
-                  )}
-                  {copied ? "Copied" : "Copy hash"}
-                </button>
+                {release.sha256 && (
+                  <button
+                    type="button"
+                    onClick={handleCopyChecksum}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-signal hover:text-emerald-signal-hover transition-colors duration-200 ease-instrument"
+                  >
+                    {copied ? (
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 6L9 17l-5-5" />
+                      </svg>
+                    ) : (
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                    )}
+                    {copied ? "Copied" : "Copy hash"}
+                  </button>
+                )}
               </div>
               <div className="rounded-xl bg-obsidian border border-obsidian-border px-4 py-3.5 text-sm text-ink-light tabular-nums tracking-[0.02em] break-all">
-                {SHA256_CHECKSUM}
+                {release.sha256 ?? "Not provided in release metadata"}
               </div>
               <p className="text-sm text-ink-light-muted">
                 Verify integrity locally before sideloading on managed Android

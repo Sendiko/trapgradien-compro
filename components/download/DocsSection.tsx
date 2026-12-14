@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import type { ReleaseInfo } from "@/lib/github-release";
 
 const SYSTEM_REQUIREMENTS = [
   { label: "Operating system", value: "Android 10.0+", tabular: false },
@@ -15,7 +16,7 @@ const RELEASE_HIGHLIGHTS = [
   "Dual-band GPS route logging and battery telemetry for mobile field deployments.",
 ] as const;
 
-export function DocsSection() {
+export function DocsSection({ release }: { release: ReleaseInfo }) {
   return (
     <section id="docs" className="scroll-mt-16 py-20 lg:py-24 bg-alabaster">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
@@ -25,7 +26,7 @@ export function DocsSection() {
               System requirements
             </h2>
             <p className="text-body text-ink-muted">
-              Minimum Android specifications for TrapGradien v1.0.0.
+              Minimum Android specifications for TrapGradien {release.version}.
             </p>
           </div>
 
@@ -51,11 +52,12 @@ export function DocsSection() {
         <Reveal delay={100} className="lg:col-span-7 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <h2 className="font-display text-heading text-ink">
-              Release notes for v1.0.0
+              Release notes for {release.version}
             </h2>
             <p className="text-body text-ink-muted">
-              Released Nov 24, 2026 under tag v1.0.0-stable with full telemetry
-              and device control parity for both hardware lines.
+              {release.body
+                ? `Released ${release.publishedAt} (${release.tag}) — ${release.body}`
+                : `Released ${release.publishedAt} under tag ${release.tag} with full telemetry and device control parity for both hardware lines.`}
             </p>
           </div>
 
@@ -76,7 +78,7 @@ export function DocsSection() {
 
           <div>
             <a
-              href="https://github.com/Sendiko/TrapGradienMobile/releases/tag/1.0.0"
+              href={release.releaseUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-semibold text-emerald hover:text-emerald-hover transition-colors duration-200 ease-instrument"
